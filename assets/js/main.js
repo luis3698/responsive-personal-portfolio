@@ -163,6 +163,64 @@ copyBtn?.addEventListener("click", async () => {
 });
 
 /*=============== Formulario de contacto ===============*/
+/*
+  Correos con diseño propio mediante EmailJS (https://www.emailjs.com).
+  Completa estos cuatro valores siguiendo emails/README.md. Mientras estén
+  vacíos, el formulario sigue usando FormSubmit.
+*/
+const EMAILJS = {
+  publicKey: "",
+  serviceId: "",
+  templateId: "", // plantilla emails/notificacion.html (te llega a ti)
+  autoReplyTemplateId: "", // plantilla emails/respuesta-automatica.html (opcional)
+};
+
+const emailjsReady = Boolean(EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId);
+
+const emailjsSend = async (templateId, params, signal) => {
+  const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: EMAILJS.serviceId,
+      template_id: templateId,
+      user_id: EMAILJS.publicKey,
+      template_params: params,
+    }),
+    signal,
+  });
+  if (!res.ok) throw new Error(await res.text());
+};
+
+const sendWithEmailJS = async (payload, signal) => {
+  const params = {
+    name: payload.name,
+    email: payload.email,
+    tema: payload.tema,
+    message: payload.message,
+    subject: payload._subject,
+    fecha: new Date().toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" }),
+  };
+  await emailjsSend(EMAILJS.templateId, params, signal);
+  // La respuesta automática es secundaria: si falla, el mensaje ya llegó
+  if (EMAILJS.autoReplyTemplateId) {
+    emailjsSend(EMAILJS.autoReplyTemplateId, params).catch(() => {});
+  }
+};
+
+const sendWithFormSubmit = async (payload, signal) => {
+  const form = $("#contact-form");
+  const endpoint = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+    signal,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.statusText);
+};
+
 const form = $("#contact-form");
 
 if (form) {
@@ -197,11 +255,12 @@ if (form) {
       return;
     }
 
-    // Envío por AJAX para no salir de la página. FormSubmit a veces tarda
-    // varios segundos; se avisa al usuario y se corta a los 25 s.
-    const endpoint = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+    // Envío por AJAX para no salir de la página. Si el servicio tarda se avisa
+    // al usuario y se corta a los 25 s.
     const payload = Object.fromEntries(new FormData(form));
     if (payload._honey) return; // bot
+    payload.name = payload.name.trim();
+    payload._subject = `Portafolio: ${payload.tema} (de ${payload.name})`;
 
     const controller = new AbortController();
     const abortTimer = setTimeout(() => controller.abort(), 25000);
@@ -215,14 +274,11 @@ if (form) {
     status.textContent = "Enviando mensaje…";
 
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.statusText);
+      if (emailjsReady) {
+        await sendWithEmailJS(payload, controller.signal);
+      } else {
+        await sendWithFormSubmit(payload, controller.signal);
+      }
 
       form.reset();
       Object.values(fields).forEach((f) => f.el.removeAttribute("aria-invalid"));

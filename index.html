@@ -953,9 +953,14 @@
                         aria-hidden="true">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio">
-                    <!-- Si JavaScript no está disponible, FormSubmit vuelve aquí tras enviar -->
-                    <input type="hidden" name="_next" value="https://luis3698.github.io/responsive-personal-portfolio/#contact">
+                    <!-- El asunto se completa con el tema elegido desde main.js -->
+                    <input type="hidden" name="_subject" value="Portafolio: nuevo mensaje">
+                    <!-- Respuesta automática que recibe quien escribe (solo texto) -->
+                    <input type="hidden" name="_autoresponse"
+                        value="Hola, gracias por escribirme. Recibí tu mensaje desde mi portafolio y te responderé a este correo en uno o dos días hábiles. Si es urgente, puedes escribirme por WhatsApp al +57 320 947 4749. Luis Gerardo Mancilla, Ingeniero de Sistemas. https://luis3698.github.io/responsive-personal-portfolio/">
+                    <!-- Si JavaScript no está disponible, FormSubmit redirige a esta página -->
+                    <input type="hidden" name="_next"
+                        value="https://luis3698.github.io/responsive-personal-portfolio/gracias.html">
 
                     <button type="submit" class="btn btn--primary btn--block" id="cf-submit">
                         <i class="ri-send-plane-line" aria-hidden="true"></i> Enviar mensaje
