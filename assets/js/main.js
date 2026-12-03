@@ -197,19 +197,33 @@ if (form) {
       return;
     }
 
-    // Envío por AJAX para no salir de la página
+    // Envío por AJAX para no salir de la página. FormSubmit a veces tarda
+    // varios segundos; se avisa al usuario y se corta a los 25 s.
     const endpoint = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+    const payload = Object.fromEntries(new FormData(form));
+    if (payload._honey) return; // bot
+
+    const controller = new AbortController();
+    const abortTimer = setTimeout(() => controller.abort(), 25000);
+    const slowTimer = setTimeout(() => {
+      status.textContent = "Enviando… el servicio de correo está tardando un poco, no cierres la página.";
+    }, 5000);
+
     submit.disabled = true;
+    submit.setAttribute("aria-busy", "true");
     status.className = "form__status";
     status.textContent = "Enviando mensaje…";
 
     try {
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
-      if (!res.ok) throw new Error(res.statusText);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.statusText);
+
       form.reset();
       Object.values(fields).forEach((f) => f.el.removeAttribute("aria-invalid"));
       status.classList.add("is-success");
@@ -217,9 +231,14 @@ if (form) {
     } catch (err) {
       status.classList.add("is-error");
       status.textContent =
-        "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a luisgerardomancilla3698@gmail.com.";
+        err.name === "AbortError"
+          ? "El servicio de correo no respondió a tiempo. Inténtalo de nuevo o escríbeme a luisgerardomancilla3698@gmail.com."
+          : "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a luisgerardomancilla3698@gmail.com.";
     } finally {
+      clearTimeout(abortTimer);
+      clearTimeout(slowTimer);
       submit.disabled = false;
+      submit.removeAttribute("aria-busy");
     }
   });
 }
