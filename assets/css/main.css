@@ -1665,6 +1665,107 @@ a.contact__value:hover {
   }
 }
 
+/*=============== Página de agradecimiento ===============*/
+.thanks-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+.thanks {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  padding-block: 3rem;
+}
+
+.thanks__card {
+  position: relative;
+  width: min(100%, 34rem);
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius-lg);
+  /* El mismo bloque amarillo desplazado del retrato en la portada */
+  box-shadow: 0.9rem 0.9rem 0 var(--sun), var(--shadow);
+}
+
+.thanks__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius);
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 1.75rem;
+}
+
+.thanks__title {
+  margin-top: 1.25rem;
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.thanks__text {
+  margin-top: 0.75rem;
+  font-size: var(--fs-md);
+  color: var(--muted);
+}
+
+.thanks__next {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.thanks__next li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.thanks__next i {
+  color: var(--teal);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.thanks__next a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.thanks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thanks__card {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@media (max-width: 480px) {
+  .thanks__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .thanks__card {
+    box-shadow: 0.5rem 0.5rem 0 var(--sun), var(--shadow);
+  }
+}
+
 /*=============== Responsive ===============*/
 @media (max-width: 960px) {
   .services {

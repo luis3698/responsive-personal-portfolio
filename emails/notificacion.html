@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  Plantilla EmailJS: correo que recibe Luis cuando alguien escribe desde el portafolio.
+  Variables: {{name}}, {{email}}, {{tema}}, {{message}}, {{fecha}}
+  Copia TODO este archivo en EmailJS > Email Templates > (plantilla) > Content > "Edit content" > Code editor.
+-->
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title>Nuevo mensaje del portafolio</title>
+</head>
+
+<body style="margin:0;padding:0;background-color:#f4f7f6;-webkit-text-size-adjust:100%;">
+    <!-- Texto de vista previa en la bandeja de entrada -->
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+        {{name}} te escribió sobre: {{tema}}
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+        style="background-color:#f4f7f6;">
+        <tr>
+            <td align="center" style="padding:32px 16px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                    style="max-width:600px;">
+
+                    <!-- Marca -->
+                    <tr>
+                        <td style="padding:0 0 20px 0;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td width="40" height="40" align="center" valign="middle"
+                                        style="width:40px;height:40px;background-color:#0e6b62;border-radius:10px;border-bottom:4px solid #e3a72f;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;font-weight:800;color:#ffffff;">
+                                        LG</td>
+                                    <td style="padding-left:12px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:700;color:#15211e;">
+                                        Portafolio · Luis Mancilla</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Tarjeta -->
+                    <tr>
+                        <td
+                            style="background-color:#ffffff;border:1px solid #d8e1de;border-top:5px solid #0e6b62;border-radius:16px;padding:32px;">
+
+                            <p style="margin:0 0 8px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:14px;font-weight:600;color:#0e6b62;">
+                                Nuevo mensaje desde el formulario</p>
+                            <h1 style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:26px;line-height:1.25;font-weight:800;color:#15211e;">
+                                {{tema}}</h1>
+
+                            <!-- Datos de quien escribe -->
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                                style="margin-top:24px;background-color:#f4f7f6;border-radius:12px;">
+                                <tr>
+                                    <td style="padding:16px 20px;border-left:4px solid #e3a72f;border-radius:12px;">
+                                        <p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#4f605b;">
+                                            De</p>
+                                        <p style="margin:2px 0 12px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:17px;font-weight:700;color:#15211e;">
+                                            {{name}}</p>
+                                        <p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#4f605b;">
+                                            Correo</p>
+                                        <p style="margin:2px 0 12px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;">
+                                            <a href="mailto:{{email}}"
+                                                style="color:#0e6b62;font-weight:600;text-decoration:underline;">{{email}}</a>
+                                        </p>
+                                        <p style="margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#4f605b;">
+                                            Recibido</p>
+                                        <p style="margin:2px 0 0 0;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;color:#15211e;">
+                                            {{fecha}}</p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Mensaje -->
+                            <p style="margin:28px 0 8px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#4f605b;">
+                                Mensaje</p>
+                            <div
+                                style="font-family:'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;color:#15211e;white-space:pre-line;">{{message}}</div>
+
+                            <!-- Botón responder -->
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0"
+                                style="margin-top:28px;">
+                                <tr>
+                                    <td style="background-color:#0e6b62;border-radius:999px;">
+                                        <a href="mailto:{{email}}?subject=Re:%20{{tema}}"
+                                            style="display:inline-block;padding:13px 26px;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">
+                                            Responder a {{name}}</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Pie -->
+                    <tr>
+                        <td style="padding:20px 8px 0 8px;font-family:'Segoe UI',Arial,sans-serif;font-size:12px;line-height:1.5;color:#4f605b;">
+                            Enviado desde el formulario de
+                            <a href="https://luis3698.github.io/responsive-personal-portfolio/"
+                                style="color:#0e6b62;">luis3698.github.io/responsive-personal-portfolio</a>.
+                            Al responder este correo le escribes directamente a {{name}}.
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

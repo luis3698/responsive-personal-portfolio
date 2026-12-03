@@ -27,7 +27,9 @@ con HTML, CSS y JavaScript puros, sin frameworks ni proceso de compilación.
 - Tema claro y oscuro: sigue la preferencia del sistema y recuerda la elección.
 - Visor de PDF integrado para manuales, diplomas y certificados.
 - Filtro de proyectos (web, escritorio y TV).
-- Formulario de contacto con validación y envío por AJAX mediante FormSubmit.
+- Formulario de contacto con validación y envío por AJAX mediante FormSubmit:
+  el asunto incluye el tema elegido y quien escribe recibe una respuesta
+  automática.
 - Menú que resalta la sección visible y barra de progreso de lectura.
 - Accesibilidad: enlace para saltar al contenido, foco visible, etiquetas en
   todos los campos y respeto por `prefers-reduced-motion`.
@@ -46,6 +48,8 @@ con HTML, CSS y JavaScript puros, sin frameworks ni proceso de compilación.
 ```
 .
 ├── index.html              # Página única con todas las secciones
+├── gracias.html            # Confirmación tras enviar el formulario sin JavaScript
+├── emails/                 # Plantillas HTML de correo para EmailJS y su guía
 ├── assets/
 │   ├── css/main.css        # Estilos del sitio
 │   ├── js/main.js          # Interacciones y navegación
