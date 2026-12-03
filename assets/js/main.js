@@ -1,252 +1,252 @@
-const navMenu = document.getElementById("nav-menu"),
-  navToggle = document.getElementById("nav-toggle"),
-  navLinks = document.querySelectorAll(".nav__link");
+"use strict";
+
+/*=============== Utilidades ===============*/
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+const storage = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      /* almacenamiento bloqueado: el tema simplemente no se recuerda */
+    }
+  },
+};
+
+const toast = (() => {
+  const el = $("#toast");
+  let timer;
+  return (message) => {
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("is-visible");
+    clearTimeout(timer);
+    timer = setTimeout(() => el.classList.remove("is-visible"), 2600);
+  };
+})();
+
+/*=============== Menú móvil ===============*/
+const navMenu = $("#nav-menu");
+const navToggle = $("#nav-toggle");
+
+const setMenu = (open) => {
+  navMenu.classList.toggle("is-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  navToggle.querySelector("i").className = open ? "ri-close-line" : "ri-menu-line";
+};
 
 navToggle.addEventListener("click", () => {
-  navMenu.classList.toggle("nav__menu--open");
-  changeToggleIcon();
+  setMenu(!navMenu.classList.contains("is-open"));
 });
 
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("nav__menu--open");
-    changeToggleIcon();
-  });
-});
+$$(".nav__link").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 
-// change the nav toggle icon
-function changeToggleIcon() {
-  if (navMenu.classList.contains("nav__menu--open")) {
-    navToggle.classList.replace("ri-menu-4-line", "ri-close-line");
-  } else {
-    navToggle.classList.replace("ri-close-line", "ri-menu-4-line");
-  }
-}
-
-// Activate nav link on scroll
-function addActiveLink() {
-  const section = document.querySelectorAll("section[id]");
-  section.forEach((section) => {
-    const scrollY = window.scrollY,
-      sectionTop = section.offsetTop - 100,
-      sectionHeight = section.offsetHeight,
-      sectionId = section.getAttribute("id");
-
-    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-      document
-        .querySelector(".nav__link[href*=" + sectionId + "]")
-        .classList.add("nav__link--active");
-    } else {
-      document
-        .querySelector(".nav__link[href*=" + sectionId + "]")
-        .classList.remove("nav__link--active");
-    }
-  });
-}
-
-window.addEventListener("scroll", addActiveLink);
-
-// increment counter
-function startCounter(counter) {
-  // Get the target number
-  const targetNumber = counter.getAttribute("data-target");
-  const increment = setInterval(() => {
-    counter.textContent++;
-
-    if (counter.textContent == targetNumber) {
-      clearInterval(increment);
-    }
-  }, 2000 / targetNumber);
-}
-
-const counterSection = document.querySelector(".counter");
-const counters = document.querySelectorAll(".counter__number");
-let started = false;
-
-if (counterSection) {
-  window.addEventListener("scroll", () => {
-    if (window.scrollY >= counterSection.offsetTop - 400) {
-      if (!started) {
-        counters.forEach((counter) => startCounter(counter));
-      }
-      started = true;
-    }
-  });
-}
-
-// Testimonial Swiper
-
-const TestimonialSwiper = new Swiper(".testimonial__wrapper", {
-  spaceBetween: 40,
-  loop: true,
-  grabCursor: true,
-  centeredSlides: true,
-  slidesPerView: "auto",
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-  },
-});
-
-// Scrolltop
-const scrolltop = document.getElementById("scrolltop");
-
-window.addEventListener("scroll", () => {
-  if (this.scrollY >= 300) {
-    scrolltop.classList.add("scrolltop--show");
-  } else {
-    scrolltop.classList.remove("scrolltop--show");
+document.addEventListener("click", (e) => {
+  if (
+    navMenu.classList.contains("is-open") &&
+    !navMenu.contains(e.target) &&
+    !navToggle.contains(e.target)
+  ) {
+    setMenu(false);
   }
 });
 
-// Dark theme
+/*=============== Tema claro / oscuro ===============*/
+const themeToggle = $("#theme-toggle");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-// check for selected theme in localStorage
-let theme = localStorage.getItem("theme");
+const currentTheme = () =>
+  document.documentElement.dataset.theme || (prefersDark.matches ? "dark" : "light");
 
-const themeToggle = document.getElementById("theme-toggle");
-
-const enableDarkTheme = () => {
-  // Add the dark theme class to the body
-  document.body.classList.add("dark-theme");
-  // change the theme toggle icon
-  themeToggle.classList.replace("ri-moon-line", "ri-sun-line");
-  // update the selected theme in localStorage
-  localStorage.setItem("theme", "dark-theme");
+const paintThemeButton = () => {
+  const dark = currentTheme() === "dark";
+  themeToggle.querySelector("i").className = dark ? "ri-sun-line" : "ri-moon-line";
+  themeToggle.setAttribute("aria-label", dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
 };
 
-const disableDarkTheme = () => {
-  // remove the dark theme class from the body
-  document.body.classList.remove("dark-theme");
-  // change the theme toggle icon
-  themeToggle.classList.replace("ri-sun-line", "ri-moon-line");
-  // update the selected theme in localStorage
-  localStorage.setItem("theme", null);
-};
-
-// check if the user previously enabled the dark theme
-// to load the dark theme
-if (theme === "dark-theme") {
-  enableDarkTheme();
-}
-
-// Add toggle theme event
 themeToggle.addEventListener("click", () => {
-  // get the selected theme
-  theme = localStorage.getItem("theme");
-  if (theme !== "dark-theme") {
-    enableDarkTheme();
-  } else {
-    disableDarkTheme();
-  }
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  storage.set("theme", next);
+  paintThemeButton();
 });
 
-// ScrollReveal Animations
+prefersDark.addEventListener?.("change", paintThemeButton);
+paintThemeButton();
 
-const sr = ScrollReveal({
-  origin: "top",
-  distance: "100px",
-  duration: 2500,
-  reset: false,
-});
+/*=============== Scroll: cabecera, progreso, volver arriba ===============*/
+const header = $("#header");
+const progress = $("#progress");
+const scrolltop = $("#scrolltop");
 
-sr.reveal(".home__content, .about__img, .service__content, .contact__content", {
-  origin: "left",
-});
+let scrollTicking = false;
+const onScroll = () => {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  header.classList.toggle("is-scrolled", y > 8);
+  scrolltop.classList.toggle("is-visible", y > 600);
+  progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+  updateActiveLink();
+  scrollTicking = false;
+};
 
-sr.reveal(".home__img, .about__content, .service__info, .contact__form", {
-  origin: "right",
-});
-
-sr.reveal(
-  ".skills__wrapper, .counter__wrapper, .portfolio__wrapper, .testimonial__wrapper, .blog__wrapper, .footer__content, .experience__item, .education__card",
-  {
-    origin: "bottom",
-    interval: 100,
-  }
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScroll);
+    }
+  },
+  { passive: true }
 );
 
-/*=============== PDF VIEWER MODAL (ver, no descargar) ===============*/
-const pdfModal = document.getElementById("pdf-modal");
+/*=============== Enlace activo según la sección visible ===============*/
+const navLinks = new Map($$(".nav__link").map((a) => [a.getAttribute("href").slice(1), a]));
+const sections = $$("main section[id]");
 
-if (pdfModal && window.pdfjsLib) {
-  // El worker se sirve desde el mismo CDN que la librería
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+// La sección activa es la última cuyo inicio ya pasó el 40 % de la pantalla
+function updateActiveLink() {
+  const line = window.innerHeight * 0.4;
+  let current = null;
+  sections.forEach((s) => {
+    if (s.getBoundingClientRect().top <= line) current = s.id;
+  });
+  navLinks.forEach((a, id) => a.classList.toggle("is-active", id === current));
+}
 
-  const pdfTitle = document.getElementById("pdf-modal-title");
-  const pdfBody = document.getElementById("pdf-modal-body");
-  const pdfPages = document.getElementById("pdf-modal-pages");
-  const pdfLoader = document.getElementById("pdf-modal-loader");
-  const pdfError = document.getElementById("pdf-modal-error");
+onScroll();
+
+/*=============== Filtro de proyectos ===============*/
+const filters = $$(".filter");
+const projects = $$(".project");
+
+filters.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const value = btn.dataset.filter;
+    filters.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    projects.forEach((p) => {
+      const show = value === "all" || p.dataset.category === value;
+      p.hidden = !show;
+      p.classList.remove("is-entering");
+      if (show) {
+        void p.offsetWidth; // reinicia la animación de entrada
+        p.classList.add("is-entering");
+      }
+    });
+  });
+});
+
+/*=============== Copiar correo ===============*/
+const copyBtn = $("#copy-email");
+copyBtn?.addEventListener("click", async () => {
+  const text = copyBtn.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Correo copiado al portapapeles");
+  } catch (e) {
+    toast(text);
+  }
+});
+
+/*=============== Formulario de contacto ===============*/
+const form = $("#contact-form");
+
+if (form) {
+  const status = $("#cf-status");
+  const submit = $("#cf-submit");
+  const fields = {
+    name: { el: $("#cf-name"), msg: "Escribe tu nombre." },
+    email: { el: $("#cf-email"), msg: "Escribe un correo válido, por ejemplo nombre@dominio.com." },
+    message: { el: $("#cf-message"), msg: "Cuéntame en qué te puedo ayudar." },
+  };
+
+  const validate = (field) => {
+    const { el, msg } = field;
+    const ok = el.value.trim() !== "" && el.checkValidity();
+    el.setAttribute("aria-invalid", String(!ok));
+    const error = $(`#${el.id}-error`);
+    error.textContent = ok ? "" : msg;
+    if (!ok) el.setAttribute("aria-describedby", error.id);
+    else el.removeAttribute("aria-describedby");
+    return ok;
+  };
+
+  Object.values(fields).forEach((f) =>
+    f.el.addEventListener("blur", () => f.el.value && validate(f))
+  );
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const results = Object.values(fields).map(validate);
+    if (results.includes(false)) {
+      Object.values(fields).find((f) => f.el.getAttribute("aria-invalid") === "true")?.el.focus();
+      return;
+    }
+
+    // Envío por AJAX para no salir de la página
+    const endpoint = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+    submit.disabled = true;
+    status.className = "form__status";
+    status.textContent = "Enviando mensaje…";
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error(res.statusText);
+      form.reset();
+      Object.values(fields).forEach((f) => f.el.removeAttribute("aria-invalid"));
+      status.classList.add("is-success");
+      status.textContent = "Mensaje enviado. Te responderé pronto a tu correo.";
+    } catch (err) {
+      status.classList.add("is-error");
+      status.textContent =
+        "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a luisgerardomancilla3698@gmail.com.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+
+/*=============== Año del pie de página ===============*/
+const year = $("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+/*=============== Visor de PDF (ver en la página) ===============*/
+const pdfModal = $("#pdf-modal");
+
+if (pdfModal) {
+  const pdfTitle = $("#pdf-modal-title");
+  const pdfBody = $("#pdf-modal-body");
+  const pdfPages = $("#pdf-modal-pages");
+  const pdfLoader = $("#pdf-modal-loader");
+  const pdfError = $("#pdf-modal-error");
+  const closeBtn = $(".pdf-modal__header [data-pdf-close]", pdfModal);
 
   let currentTask = null; // tarea de carga de pdf.js en curso
   let renderToken = 0; // evita que un documento anterior pinte sobre el nuevo
-  let onScroll = null; // handler de scroll activo (lazy render)
+  let onPdfScroll = null; // handler de scroll activo (render diferido)
+  let lastTrigger = null; // para devolver el foco al cerrar
 
-  const renderPdf = async (src, token) => {
-    try {
-      currentTask = pdfjsLib.getDocument(src);
-      const doc = await currentTask.promise;
-      if (token !== renderToken) return; // se abrió otro documento entre tanto
-
-      // Escala según el ancho disponible; nítido en pantallas de alta densidad
-      const available = pdfBody.clientWidth - 32;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const first = await doc.getPage(1);
-      if (token !== renderToken) return;
-      const base = first.getViewport({ scale: 1 });
-      const scale = Math.min(available / base.width, 1.6);
-      const ratio = base.height / base.width; // proporción para dimensionar placeholders
-
-      pdfLoader.hidden = true;
-
-      // Un placeholder por página; se pinta solo al acercarse al viewport (lazy)
-      for (let n = 1; n <= doc.numPages; n++) {
-        const holder = document.createElement("div");
-        holder.className = "pdf-modal__page";
-        holder.dataset.page = n;
-        holder.style.width = "100%";
-        holder.style.maxWidth = "80rem";
-        holder.style.aspectRatio = "1 / " + ratio;
-        pdfPages.appendChild(holder);
-      }
-
-      // Renderiza las páginas cuyo placeholder está cerca de la zona visible
-      const renderVisible = () => {
-        if (token !== renderToken) return;
-        const viewTop = -600;
-        const viewBottom = pdfBody.clientHeight + 600;
-        pdfPages
-          .querySelectorAll(".pdf-modal__page:not([data-rendered])")
-          .forEach((holder) => {
-            const box = holder.getBoundingClientRect();
-            const bodyBox = pdfBody.getBoundingClientRect();
-            const top = box.top - bodyBox.top;
-            if (top < viewBottom && top + box.height > viewTop) {
-              holder.setAttribute("data-rendered", "");
-              renderPage(doc, holder, scale, dpr, token);
-            }
-          });
-      };
-
-      let ticking = false;
-      onScroll = () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          ticking = false;
-          renderVisible();
-        });
-      };
-      pdfBody.addEventListener("scroll", onScroll);
-      window.addEventListener("resize", onScroll);
-      renderVisible(); // primeras páginas visibles
-    } catch (err) {
-      if (token !== renderToken) return;
-      pdfLoader.hidden = true;
-      pdfError.hidden = false;
-    }
+  const showError = () => {
+    pdfLoader.hidden = true;
+    pdfError.hidden = false;
   };
 
   const renderPage = async (doc, holder, scale, dpr, token) => {
@@ -257,32 +257,95 @@ if (pdfModal && window.pdfjsLib) {
       const canvas = document.createElement("canvas");
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-      holder.style.aspectRatio = ""; // el canvas ya define el tamaño real
+      holder.style.aspectRatio = "";
       holder.appendChild(canvas);
-      await page.render({
-        canvasContext: canvas.getContext("2d"),
-        viewport,
-      }).promise;
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
     } catch (err) {
       holder.removeAttribute("data-rendered"); // permite reintentar
     }
   };
 
-  const stopLazy = () => {
-    if (onScroll) {
-      pdfBody.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      onScroll = null;
+  const renderPdf = async (src, token) => {
+    if (!window.pdfjsLib) return showError();
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    try {
+      currentTask = pdfjsLib.getDocument(encodeURI(src));
+      const doc = await currentTask.promise;
+      if (token !== renderToken) return;
+
+      const available = pdfBody.clientWidth - 32;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const first = await doc.getPage(1);
+      if (token !== renderToken) return;
+      const base = first.getViewport({ scale: 1 });
+      const scale = Math.min(available / base.width, 1.6);
+      const ratio = base.height / base.width;
+
+      pdfLoader.hidden = true;
+
+      for (let n = 1; n <= doc.numPages; n++) {
+        const holder = document.createElement("div");
+        holder.className = "pdf-modal__page";
+        holder.dataset.page = n;
+        holder.style.width = `${Math.round(base.width * scale)}px`;
+        holder.style.maxWidth = "100%";
+        holder.style.aspectRatio = `1 / ${ratio}`;
+        pdfPages.appendChild(holder);
+      }
+
+      // Pinta solo las páginas cercanas a la zona visible
+      const renderVisible = () => {
+        if (token !== renderToken) return;
+        const bodyBox = pdfBody.getBoundingClientRect();
+        const viewBottom = pdfBody.clientHeight + 600;
+        $$(".pdf-modal__page:not([data-rendered])", pdfPages).forEach((holder) => {
+          const box = holder.getBoundingClientRect();
+          const top = box.top - bodyBox.top;
+          if (top < viewBottom && top + box.height > -600) {
+            holder.setAttribute("data-rendered", "");
+            renderPage(doc, holder, scale, dpr, token);
+          }
+        });
+      };
+
+      let ticking = false;
+      onPdfScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          renderVisible();
+        });
+      };
+      pdfBody.addEventListener("scroll", onPdfScroll);
+      window.addEventListener("resize", onPdfScroll);
+      renderVisible();
+    } catch (err) {
+      if (token === renderToken) showError();
     }
   };
 
-  const openPdfModal = (src, title) => {
-    renderToken++;
-    stopLazy();
+  const stopLazy = () => {
+    if (!onPdfScroll) return;
+    pdfBody.removeEventListener("scroll", onPdfScroll);
+    window.removeEventListener("resize", onPdfScroll);
+    onPdfScroll = null;
+  };
+
+  const resetTask = () => {
     if (currentTask) {
       currentTask.destroy();
       currentTask = null;
     }
+  };
+
+  const openPdfModal = (src, title, trigger) => {
+    renderToken++;
+    stopLazy();
+    resetTask();
+    lastTrigger = trigger;
     pdfTitle.textContent = title || "Documento";
     pdfPages.innerHTML = "";
     pdfLoader.hidden = false;
@@ -292,49 +355,47 @@ if (pdfModal && window.pdfjsLib) {
     pdfModal.classList.add("is-open");
     pdfModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    closeBtn.focus();
 
     renderPdf(src, renderToken);
   };
 
   const closePdfModal = () => {
-    renderToken++; // cancela cualquier render en curso
+    renderToken++;
     pdfModal.classList.remove("is-open");
     pdfModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     stopLazy();
     pdfPages.innerHTML = "";
-    if (currentTask) {
-      currentTask.destroy();
-      currentTask = null;
-    }
+    resetTask();
+    lastTrigger?.focus();
   };
 
-  // Abrir el visor desde cualquier tarjeta/botón marcado con .js-pdf-view
-  document.querySelectorAll(".js-pdf-view").forEach((trigger) => {
+  $$(".js-pdf-view").forEach((trigger) => {
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
       const src = trigger.dataset.pdf || trigger.getAttribute("href");
       if (!src) return;
       const title =
         trigger.dataset.title ||
-        trigger
-          .querySelector(".cert__title, .education__title")
-          ?.textContent.trim() ||
+        $(".degree__title, .cert__title", trigger)?.textContent.trim() ||
         "Documento";
-      openPdfModal(src, title);
+      openPdfModal(src, title, trigger);
     });
   });
 
-  // Cerrar: botón X, clic en el fondo o tecla Escape
-  pdfModal.querySelectorAll("[data-pdf-close]").forEach((el) => {
-    el.addEventListener("click", closePdfModal);
-  });
+  $$("[data-pdf-close]", pdfModal).forEach((el) => el.addEventListener("click", closePdfModal));
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && pdfModal.classList.contains("is-open")) {
-      closePdfModal();
+    if (!pdfModal.classList.contains("is-open")) {
+      if (e.key === "Escape" && navMenu.classList.contains("is-open")) setMenu(false);
+      return;
+    }
+    if (e.key === "Escape") closePdfModal();
+    // Mantiene el foco dentro del visor
+    if (e.key === "Tab") {
+      e.preventDefault();
+      closeBtn.focus();
     }
   });
 }
-
-
