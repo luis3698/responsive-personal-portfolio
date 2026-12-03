@@ -1,930 +1,978 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luis Gerardo Mancilla | Ingeniero de Sistemas</title>
 
     <!--==================== SEO ========================-->
     <meta name="description"
-        content="Luis Gerardo Mancilla — Ingeniero de Sistemas y Tecnólogo en Análisis y Desarrollo de Sistemas de Información. Desarrollo web, soporte técnico, administración de redes y bases de datos.">
+        content="Luis Gerardo Mancilla, Ingeniero de Sistemas en San Gil (Colombia). Desarrollo de aplicaciones web, soporte técnico, redes y bases de datos. Proyectos, experiencia y certificaciones.">
     <meta name="author" content="Luis Gerardo Mancilla Gamboa">
-    <meta name="keywords"
-        content="Ingeniero de Sistemas, Desarrollador Web, Vue.js, JavaScript, Python, Soporte TI, San Gil, Colombia">
+    <meta name="theme-color" content="#0e6b62">
+    <link rel="canonical" href="https://luis3698.github.io/responsive-personal-portfolio/">
 
     <!--==================== Open Graph ========================-->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Luis Gerardo Mancilla — Ingeniero de Sistemas">
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:title" content="Luis Gerardo Mancilla | Ingeniero de Sistemas">
     <meta property="og:description"
-        content="Portafolio profesional: desarrollo web, soporte técnico, administración de redes y bases de datos.">
-    <meta property="og:image" content="assets/img/profile.jpg">
+        content="Desarrollo web, soporte TI y bases de datos. Conoce mis proyectos, experiencia y certificaciones.">
+    <meta property="og:url" content="https://luis3698.github.io/responsive-personal-portfolio/">
+    <meta property="og:image" content="https://luis3698.github.io/responsive-personal-portfolio/assets/img/profile.jpg">
+    <meta name="twitter:card" content="summary">
 
-    <!--==================== Favicon ========================-->
     <link rel="icon" href="assets/img/favicon.png" type="image/png">
 
-    <title>Luis Gerardo Mancilla — Ingeniero de Sistemas</title>
+    <!-- Aplica el tema guardado antes de pintar, para evitar el parpadeo -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+            } catch (e) { }
+        })();
+    </script>
 
-    <!--=================== Google Fonts ====================-->
+    <!--=================== Fuentes ====================-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!--=================== Remixicons ====================-->
+    <!--=================== Iconos ====================-->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
 
-    <!--=================== SwiperJS CSS ====================-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
-
-    <!--=================== Main CSS ====================-->
     <link rel="stylesheet" href="assets/css/main.css">
+
+    <!--=================== Datos estructurados ====================-->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Luis Gerardo Mancilla Gamboa",
+        "jobTitle": "Ingeniero de Sistemas",
+        "url": "https://luis3698.github.io/responsive-personal-portfolio/",
+        "image": "https://luis3698.github.io/responsive-personal-portfolio/assets/img/profile.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "San Gil", "addressRegion": "Santander", "addressCountry": "CO" },
+        "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Corporación Universitaria Remington" },
+            { "@type": "EducationalOrganization", "name": "SENA" }
+        ],
+        "knowsAbout": ["Desarrollo web", "Vue.js", "JavaScript", "Python", "Bases de datos", "Soporte técnico", "Redes"],
+        "sameAs": [
+            "https://github.com/luis3698",
+            "https://www.linkedin.com/in/luis-mancilla-750327374/"
+        ]
+    }
+    </script>
 </head>
 
 <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
     <!--===================== Header =====================-->
-    <header id="header" class="header">
-        <nav class="nav container">
-            <a href="index.html" class="nav__brand">Luis.G</a>
+    <header class="header" id="header">
+        <nav class="nav container" aria-label="Principal">
+            <a href="#home" class="brand" aria-label="Luis Gerardo Mancilla, ir al inicio">
+                <span class="brand__mark">LG</span>
+                <span class="brand__name">Luis Mancilla</span>
+            </a>
+
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list">
-                    <li class="nav__item">
-                        <a href="#home" class="nav__link">
-                            <i class="ri-home-line nav__icon"></i>
-                            Hogar
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#about" class="nav__link">
-                            <i class="ri-user-line nav__icon"></i>
-                            Acerca de
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#experience" class="nav__link">
-                            <i class="ri-briefcase-4-line nav__icon"></i>
-                            Experiencia</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#skills" class="nav__link">
-                            <i class="ri-medal-line nav__icon"></i>
-                            Habilidades</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#service" class="nav__link">
-                            <i class="ri-briefcase-line nav__icon"></i>
-                            Servicios</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#portfolio" class="nav__link">
-                            <i class="ri-folders-line nav__icon"></i>
-                            Portfolio</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#contact" class="nav__link">
-                            <i class="ri-phone-line nav__icon"></i>
-                            Contacto</a>
-                    </li>
+                    <li><a href="#about" class="nav__link">Perfil</a></li>
+                    <li><a href="#experience" class="nav__link">Experiencia</a></li>
+                    <li><a href="#projects" class="nav__link">Proyectos</a></li>
+                    <li><a href="#skills" class="nav__link">Habilidades</a></li>
+                    <li><a href="#services" class="nav__link">Servicios</a></li>
+                    <li><a href="#education" class="nav__link">Formación</a></li>
+                    <li><a href="#contact" class="nav__link">Contacto</a></li>
                 </ul>
             </div>
-            <div class="nav__buttons">
-                <span class="theme__toggle">
-                    <i id="theme-toggle" class="ri-moon-line"></i>
-                </span>
-                <span class="nav__toggle">
-                    <i id="nav-toggle" class="ri-menu-4-line"></i>
-                </span>
+
+            <div class="nav__actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar a tema oscuro">
+                    <i class="ri-moon-line" aria-hidden="true"></i>
+                </button>
+                <a href="assets/documents/CV-Luis-Gerardo-Mancilla.pdf" class="btn btn--small btn--primary nav__cv"
+                    target="_blank" rel="noopener">
+                    <i class="ri-file-user-line" aria-hidden="true"></i> CV
+                </a>
+                <button type="button" class="icon-btn nav__toggle" id="nav-toggle" aria-controls="nav-menu"
+                    aria-expanded="false" aria-label="Abrir menú">
+                    <i class="ri-menu-line" aria-hidden="true"></i>
+                </button>
             </div>
         </nav>
     </header>
 
-    <!--===================== Main =====================-->
-    <main class="main">
-        <!--===================== Home =====================-->
-        <section id="home" class="home">
-            <div class="d-grid home__wrapper container">
-                <div class="home__content">
-                    <h1 class="home__title">
-                        Soy <span class="home__name">Luis Gerardo Mancilla</span><br>
-                        Ingeniero de Sistemas
+    <main id="main">
+        <!--===================== Hero =====================-->
+        <section id="home" class="hero">
+            <div class="container hero__grid">
+                <div class="hero__content">
+                    <p class="status"><span class="status__dot" aria-hidden="true"></span> Disponible para proyectos y
+                        nuevas oportunidades</p>
+
+                    <h1 class="hero__title">
+                        <span class="hero__line">Luis Gerardo</span>
+                        <span class="hero__line">Mancilla</span>
                     </h1>
-                    <p class="home__role">Desarrollo Web · Soporte TI · Bases de Datos</p>
-                    <p class="home__description">
-                        Ingeniero de Sistemas y Tecnólogo en Análisis y Desarrollo de Sistemas de Información, con
-                        experiencia en desarrollo web, soporte técnico, administración de redes y manejo de bases de
-                        datos. Enfocado en construir soluciones eficientes y optimizar procesos.
+
+                    <p class="hero__role">Ingeniero de Sistemas que construye software de gestión y mantiene
+                        funcionando la tecnología de las organizaciones.</p>
+
+                    <p class="hero__description">
+                        Desarrollo aplicaciones web para restaurantes, gimnasios y hoteles, y doy soporte técnico,
+                        redes y bases de datos en el sector público. Trabajo desde San Gil, Santander, para clientes de
+                        toda Colombia.
                     </p>
-                    <div class="home__buttons">
-                        <a href="#contact" class="btn btn--primary">
-                            <i class="ri-mail-line"></i>
-                            Contáctame
+
+                    <div class="hero__buttons">
+                        <a href="#projects" class="btn btn--primary">
+                            <i class="ri-apps-2-line" aria-hidden="true"></i> Ver proyectos
                         </a>
-                        <a href="assets/documents/CV-Luis-Gerardo-Mancilla.pdf" target="_blank" class="btn btn--outline">
-                            <i class="ri-article-line"></i>
-                            Descargar CV
+                        <a href="#contact" class="btn btn--ghost">
+                            <i class="ri-mail-send-line" aria-hidden="true"></i> Escríbeme
                         </a>
                     </div>
-                    <div class="social">
-                        <span class="social__title">Sígueme</span>
-                        <ul class="social__list">
-                            <li class="social__item">
-                                <a href="https://www.linkedin.com/in/luis-gerardo-mancilla-gamboa-750327374/" target="_blank" class="social__link" aria-label="LinkedIn">
-                                    <i class="ri-linkedin-fill"></i>
-                                </a>
-                            </li>
-                            <li class="social__item">
-                                <a href="https://github.com/luis3698" target="_blank" class="social__link" aria-label="GitHub">
-                                    <i class="ri-github-fill"></i>
-                                </a>
-                            </li>
-                            <li class="social__item">
-                                <a href="https://www.instagram.com/luis_3698m/" target="_blank" class="social__link" aria-label="Instagram">
-                                    <i class="ri-instagram-line"></i>
-                                </a>
-                            </li>
-                            <li class="social__item">
-                                <a href="https://www.facebook.com/61550041767314" target="_blank" class="social__link" aria-label="Facebook">
-                                    <i class="ri-facebook-fill"></i>
-                                </a>
-                            </li>
-                        </ul>
+
+                    <ul class="social" aria-label="Redes sociales">
+                        <li><a href="https://www.linkedin.com/in/luis-mancilla-750327374/" target="_blank" rel="noopener"
+                                class="social__link" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>
+                        <li><a href="https://github.com/luis3698" target="_blank" rel="noopener" class="social__link"
+                                aria-label="GitHub"><i class="ri-github-fill"></i></a></li>
+                        <li><a href="https://www.instagram.com/luis_3698m/" target="_blank" rel="noopener"
+                                class="social__link" aria-label="Instagram"><i class="ri-instagram-line"></i></a></li>
+                        <li><a href="https://www.facebook.com/61550041767314" target="_blank" rel="noopener"
+                                class="social__link" aria-label="Facebook"><i class="ri-facebook-fill"></i></a></li>
+                    </ul>
+                </div>
+
+                <figure class="hero__portrait">
+                    <div class="hero__photo">
+                        <img src="assets/img/profile.jpg" alt="Retrato de Luis Gerardo Mancilla" width="1024"
+                            height="1536" fetchpriority="high">
                     </div>
-                </div>
-                <div class="home__img-wrapper">
-                    <img src="assets/img/profile.jpg" alt="Luis Gerardo Mancilla, Ingeniero de Sistemas" class="home__img">
-                </div>
+                    <figcaption class="hero__card">
+                        <span class="hero__card-label">Actualmente</span>
+                        <strong>Analista de Datos y Sistematizador</strong>
+                        <span>Secretaría de Tránsito, desde 2024</span>
+                    </figcaption>
+                </figure>
             </div>
+
+            <dl class="container facts">
+                <div class="facts__item">
+                    <dt>En tecnología</dt>
+                    <dd>desde 2017</dd>
+                </div>
+                <div class="facts__item">
+                    <dt>Proyectos publicados</dt>
+                    <dd>6 sistemas</dd>
+                </div>
+                <div class="facts__item">
+                    <dt>Cursos y certificaciones</dt>
+                    <dd>12</dd>
+                </div>
+                <div class="facts__item">
+                    <dt>Formación</dt>
+                    <dd>Ingeniero, Tecnólogo y Técnico</dd>
+                </div>
+            </dl>
         </section>
 
-        <!--===================== About =====================-->
-        <section id="about" class="about section">
-            <div class="d-grid about__wrapper container">
-                <div class="about__content">
-                    <span class="section__subtitle">Acerca de mí</span>
-                    <h2 class="section__title">Ingeniero de Sistemas y Tecnólogo en Análisis y Desarrollo de Sistemas
-                    </h2>
-                    <p class="about__description">
-                        Cuento con conocimientos en desarrollo de aplicaciones web, mantenimiento preventivo y
-                        correctivo de equipos, sistematización de información y optimización de procesos
-                        administrativos. Poseo habilidades para la resolución de problemas, el trabajo en equipo y la
-                        adaptación a diferentes entornos tecnológicos.
-                    </p>
-                    <p class="about__description">
-                        Me enfoco en aportar soluciones eficientes, mejorar procesos y fortalecer continuamente mis
-                        competencias profesionales en el área de sistemas y desarrollo de software.
-                    </p>
-                    <a href="assets/documents/CV-Luis-Gerardo-Mancilla.pdf" target="_blank" class="btn btn--primary"><i class="ri-article-line"></i>Descargar CV</a>
-                </div>
-                <div class="about__img-wrapper">
-                    <img src="assets/img/profile.jpg" alt="Luis Gerardo Mancilla" class="about__img">
-                </div>
-            </div>
-        </section>
+        <!--===================== Perfil =====================-->
+        <section id="about" class="section">
+            <div class="container about">
+                <header class="section__header">
+                    <h2 class="section__title">Perfil profesional</h2>
+                    <p class="section__lead">Combino desarrollo de software con experiencia práctica en soporte, redes
+                        y datos. Eso me permite entender un problema completo: desde el equipo que no enciende hasta
+                        la aplicación que organiza la información.</p>
+                </header>
 
-        <!--===================== Experience =====================-->
-        <section id="experience" class="experience section section-bg">
-            <div class="section__header container">
-                <span class="section__subtitle">Trayectoria</span>
-                <h2 class="section__title">Experiencia profesional</h2>
-            </div>
-            <div class="experience__wrapper container">
-                <div class="experience__item">
-                    <div class="experience__dot"><i class="ri-briefcase-4-fill"></i></div>
-                    <div class="experience__card">
-                        <span class="experience__date">Enero 2024 – Actualidad</span>
-                        <h3 class="experience__role">Analista de Datos y Sistematizador</h3>
-                        <span class="experience__company">Secretaría de Tránsito</span>
-                        <ul class="experience__list">
-                            <li>Sistematización y organización de información administrativa.</li>
-                            <li>Soporte técnico preventivo y correctivo a equipos de cómputo.</li>
-                            <li>Actualización y gestión de bases de datos, y optimización de procesos internos.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="experience__item">
-                    <div class="experience__dot"><i class="ri-code-s-slash-fill"></i></div>
-                    <div class="experience__card">
-                        <span class="experience__date">Enero 2023 – Diciembre 2023</span>
-                        <h3 class="experience__role">Programador Web Freelance</h3>
-                        <span class="experience__company">Independiente</span>
-                        <ul class="experience__list">
-                            <li>Desarrollo de aplicaciones web personalizadas según requerimientos del cliente.</li>
-                            <li>Optimización y mantenimiento de código fuente.</li>
-                            <li>Diseño y mejora de interfaces web responsivas.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="experience__item">
-                    <div class="experience__dot"><i class="ri-store-2-fill"></i></div>
-                    <div class="experience__card">
-                        <span class="experience__date">Agosto 2020 – Julio 2021</span>
-                        <h3 class="experience__role">Auxiliar en Compra y Venta</h3>
-                        <span class="experience__company">British American Tobacco</span>
-                        <ul class="experience__list">
-                            <li>Gestión y control de inventarios con software empresarial.</li>
-                            <li>Apoyo técnico en procesos administrativos y tecnológicos.</li>
-                            <li>Organización y control de información comercial.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="experience__item">
-                    <div class="experience__dot"><i class="ri-layout-4-fill"></i></div>
-                    <div class="experience__card">
-                        <span class="experience__date">Enero 2019 – Diciembre 2019</span>
-                        <h3 class="experience__role">Programador Front-End</h3>
-                        <span class="experience__company">Tecnoparque SENA</span>
-                        <ul class="experience__list">
-                            <li>Desarrollo de interfaces web dinámicas y responsivas.</li>
-                            <li>Elaboración de documentación técnica y manuales de usuario.</li>
-                            <li>Apoyo en pruebas y mejoras de aplicaciones web.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="experience__item">
-                    <div class="experience__dot"><i class="ri-tools-fill"></i></div>
-                    <div class="experience__card">
-                        <span class="experience__date">Enero 2017 – Diciembre 2017</span>
-                        <h3 class="experience__role">Técnico en Sistemas</h3>
-                        <span class="experience__company">INPEC / SENA</span>
-                        <ul class="experience__list">
-                            <li>Soporte técnico de hardware y software.</li>
-                            <li>Mantenimiento preventivo y correctivo de equipos.</li>
-                            <li>Configuración y mantenimiento básico de redes.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--===================== Skills =====================-->
-        <section id="skills" class="skills section section-bg">
-            <div class="section__header container">
-                <span class="section__subtitle">Habilidades</span>
-                <h2 class="section__title">Algunas de mis herramientas de trabajo
-                </h2>
-            </div>
-            <div class="d-grid skills__wrapper container">
-
-                <div class="skills__content">
-                    <h3 class="skills__title">Lenguajes de programación</h3>
-                    <div class="skills__content-wrapper">
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/javascript-logo.svg" alt="JavaScript" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">JavaScript</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/python-svgrepo-com.svg" alt="Python" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Python</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/html-logo.svg" alt="HTML5" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">HTML5</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/css-logo.svg" alt="CSS3" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">CSS3</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills__content">
-                    <h3 class="skills__title">Frameworks y librerías</h3>
-                    <div class="skills__content-wrapper">
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/vue-logo.svg" alt="Vue.js" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Vue.js</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/nodejs-logo.svg" alt="Node.js" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Node.js</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/bootstrap-logo.svg" alt="Bootstrap" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Bootstrap</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/firebase.svg" alt="Firebase" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Firebase</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills__content">
-                    <h3 class="skills__title">Bases de datos</h3>
-                    <div class="skills__content-wrapper">
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/mysql-logo-svgrepo-com.svg" alt="MySQL" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">MySQL</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/mongodb.svg" alt="MongoDB" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">MongoDB</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/sqlserver.svg" alt="SQL Server" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">SQL Server</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/firebase.svg" alt="Firebase" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Firebase</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills__content">
-                    <h3 class="skills__title">Herramientas y entornos</h3>
-                    <div class="skills__content-wrapper">
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/git.svg" alt="Git" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Git</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/github-svgrepo-com.svg" alt="GitHub" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">GitHub</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/visual-studio-code-svgrepo-com.svg" alt="Visual Studio Code" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">VS Code</h3>
-                        </div>
-                        <div class="skills__card">
-                            <div class="skills__img-wrapper">
-                                <img src="assets/img/postman-icon-svgrepo-com.svg" alt="Postman" class="skills__img">
-                            </div>
-                            <h3 class="skills__name">Postman</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--===================== Education =====================-->
-        <section id="education" class="education section">
-            <div class="section__header container">
-                <span class="section__subtitle">Formación</span>
-                <h2 class="section__title">Educación</h2>
-            </div>
-            <div class="d-grid education__wrapper container">
-                <a href="assets/documents/diploma ingenieria de sistemas.pdf" class="education__card js-pdf-view">
-                    <div class="education__icon"><i class="ri-graduation-cap-fill"></i></div>
-                    <h3 class="education__title">Ingeniería de Sistemas</h3>
-                    <span class="education__place">Universidad Uniremington</span>
-                    <span class="education__view"><i class="ri-file-pdf-2-line"></i> Ver diploma</span>
-                </a>
-                <a href="assets/documents/diploma tecnologo.pdf" class="education__card js-pdf-view">
-                    <div class="education__icon"><i class="ri-computer-fill"></i></div>
-                    <h3 class="education__title">Tecnólogo en Análisis y Desarrollo de Sistemas de Información</h3>
-                    <span class="education__place">SENA</span>
-                    <span class="education__view"><i class="ri-file-pdf-2-line"></i> Ver diploma</span>
-                </a>
-                <a href="assets/documents/certificado tecnico en sistemas.pdf" class="education__card js-pdf-view">
-                    <div class="education__icon"><i class="ri-tools-fill"></i></div>
-                    <h3 class="education__title">Técnico en Sistemas</h3>
-                    <span class="education__place">SENA</span>
-                    <span class="education__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                </a>
-            </div>
-            <p class="education__languages container">
-                <i class="ri-translate-2"></i> Idiomas: <strong>Español</strong> (nativo) · <strong>Inglés</strong> (básico, A2)
-            </p>
-        </section>
-
-        <!--====================
-        <section class="counter section">
-            <div class="d-grid counter__wrapper container">
-                <div class="counter__item">
-                    <span class="counter__icon">
-                        <i class="ri-user-line"></i>
-                    </span>
-                    <p class="counter__number" data-target="3">0</p>
-                    <h2 class="counter__title">Years Experience</h2>
-                </div>
-                <div class="counter__item">
-                    <span class="counter__icon">
-                        <i class="ri-briefcase-line"></i>
-                    </span>
-                    <p class="counter__number" data-target="10">0</p>
-                    <h2 class="counter__title">Projects Completed</h2>
-                </div>
-                <div class="counter__item">
-                    <span class="counter__icon">
-                        <i class="ri-cup-line"></i>
-                    </span>
-                    <p class="counter__number" data-target="50">0</p>
-                    <h2 class="counter__title">Cups Of Coffee</h2>
-                </div>
-                <div class="counter__item">
-                    <span class="counter__icon">
-                        <i class="ri-user-smile-line"></i>
-                    </span>
-                    <p class="counter__number" data-target="50">0</p>
-                    <h2 class="counter__title">Happy Clients</h2>
-                </div>
-            </div>
-        </section>
-
-         Counter =====================-->
-
-        <!--===================== Services =====================-->
-        <section id="service" class="service section section-bg">
-            <div class="d-grid service__wrapper container">
-                <div class="service__content">
-                    <span class="section__subtitle">Mis servicios</span>
-                    <h2 class="section__title">Lo que ofrezco a mis clientes</h2>
-
-                    <p class="service__description">
-                        Ofrezco un conjunto integral de servicios adaptados a las necesidades individuales de mis clientes. Entre mis servicios se incluyen, entre otros:
-
-
-                    </p>
-
-                    <!--  <p class="service__description">
-                        
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid, doloribus cum. Inventore itaque reprehenderit minima, neque, cumque veritatis voluptas aliquam quo hic perferendis laborum deserunt, voluptatem quia obcaecati non. Ipsa.
-                    </p>
-
-                    <a href="#" class="btn btn--primary">
-                        <i class="ri-chat-3-line"></i>
-                        Hablemos
-                    </a>
-
-                    -->
-                </div>
-                <div class="service__info">
-                    <div class="service__card">
-                        <div class="service__icon">
-                            <i class="ri-code-line"></i>
-                        </div>
-                        <div class="service__info-wrapper">
-                            <h3 class="service__info-title">Desarrollo Frontend</h3>
-                            <p class="service__description">
-                                Diseño de sitios web de calidad, atractivos para los usuarios,
-                                 optimizados para motores de búsqueda y adaptados a diferentes
-                                 dispositivos.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="service__card">
-                        <div class="service__icon">
-                            <i class="ri-router-fill"></i>
-                        </div>
-                        <div class="service__info-wrapper">
-                            <h3 class="service__info-title">Administrador de Sistemas y Redes</h3>
-                            <p class="service__description">
-                                Análisis y desarrollo de sistemas con una sólida experiencia 
-                                en la configuración, mantenimiento y monitoreo de 
-                                infraestructuras de redes y sistemas
-                            </p>
-                        </div>
-                    </div>
-                    <div class="service__card">
-                        <div class="service__icon">
-                            <i class="ri-settings-5-line"></i>
-                        </div>
-                        <div class="service__info-wrapper">
-                            <h3 class="service__info-title">Soporte y Análisis TI</h3>
-                            <p class="service__description">
-                                Tecnólogo en Análisis y Desarrollo de Sistemas de
-                                Información con experiencia en soporte técnico,
-                                especializado en brindar atención de primer y
-                                segundo nivel a usuarios y equipos.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="service__card">
-                        <div class="service__icon">
-                            <i class="ri-computer-line"></i>
-                        </div>
-                        <div class="service__info-wrapper">
-                            <h3 class="service__info-title">Mantenimiento de Equipos de Cómputo</h3>
-                            <p class="service__description">
-                                experiencia en mantenimiento preventivo y correctivo de 
-                                equipos de cómputo. Especializado en el diagnóstico, 
-                                reparación y optimización de hardware y software 
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--===================== Portfolio =====================-->
-        <section id="portfolio" class="portfolio section">
-            <div class="section__header container">
-                <span class="section__subtitle">Portafolio</span>
-                <h2 class="section__title">Proyectos destacados</h2>
-            </div>
-            <div class="d-grid portfolio__wrapper container">
-                <div class="portfolio__project">
-                    <div class="portfolio__overlay"></div>
-                    <img src="assets/documents/manuales/SIGR.png" alt="SIGR - Sistema Integral de Gestión para Restaurantes" class="portfolio__img">
-                    <div class="portfolio__info">
-                        <div class="portfolio__info-wrapper">
-                            <h3 class="portfolio__title">SIGR · Gestión para Restaurantes</h3>
-                            <p class="portfolio__description">
-                                Sistema integral para restaurantes con backoffice de administrador,
-                                comandero del mesero, KDS de cocina y barra, y punto de venta del cajero.
-                            </p>
-                            <button type="button" class="portfolio__manual js-pdf-view"
-                                data-pdf="assets/documents/manuales/Manual_Funcionalidad_SIGR.pdf"
-                                data-title="Manual de Funcionalidad · SIGR">
-                                <i class="ri-book-open-line"></i> Ver manual
-                            </button>
-                        </div>
-                    </div>
-                    <a href="https://github.com/luis3698" target="_blank" class="portfolio__link" aria-label="Ver en GitHub">
-                        <i class="ri-external-link-line"></i>
-                    </a>
-                </div>
-
-                <div class="portfolio__project">
-                    <div class="portfolio__overlay"></div>
-                    <img src="assets/documents/manuales/GymManager Pro.png" alt="GymManager Pro - Sistema de gestión de gimnasios" class="portfolio__img">
-                    <div class="portfolio__info">
-                        <div class="portfolio__info-wrapper">
-                            <h3 class="portfolio__title">GymManager Pro</h3>
-                            <p class="portfolio__description">
-                                Sistema de gestión de gimnasios con roles de administrador, caja,
-                                entrenador y cliente: membresías, pagos y control de accesos.
-                            </p>
-                            <button type="button" class="portfolio__manual js-pdf-view"
-                                data-pdf="assets/documents/manuales/Manual de Funcionalidad - GymManager Pro.pdf"
-                                data-title="Manual de Funcionalidad · GymManager Pro">
-                                <i class="ri-book-open-line"></i> Ver manual
-                            </button>
-                        </div>
-                    </div>
-                    <a href="https://github.com/luis3698" target="_blank" class="portfolio__link" aria-label="Ver en GitHub">
-                        <i class="ri-external-link-line"></i>
-                    </a>
-                </div>
-
-                <div class="portfolio__project">
-                    <div class="portfolio__overlay"></div>
-                    <img src="assets/documents/manuales/Golden Cat.png" alt="Golden Cat - Sistema de gestión hotelera" class="portfolio__img">
-                    <div class="portfolio__info">
-                        <div class="portfolio__info-wrapper">
-                            <h3 class="portfolio__title">Golden Cat · Gestión Hotelera</h3>
-                            <p class="portfolio__description">
-                                Hotel boutique con portal del huésped, área del cliente y panel de
-                                administración. Vue 2 + Vuetify y backend Express + Sequelize.
-                            </p>
-                            <button type="button" class="portfolio__manual js-pdf-view"
-                                data-pdf="assets/documents/manuales/Manual_Funcionalidad_Golden_Cat.pdf"
-                                data-title="Manual de Funcionalidad · Golden Cat">
-                                <i class="ri-book-open-line"></i> Ver manual
-                            </button>
-                        </div>
-                    </div>
-                    <a href="https://github.com/luis3698" target="_blank" class="portfolio__link" aria-label="Ver en GitHub">
-                        <i class="ri-external-link-line"></i>
-                    </a>
-                </div>
-
-                <div class="portfolio__project">
-                    <div class="portfolio__overlay"></div>
-                    <img src="assets/documents/manuales/Publica Recetas.png" alt="Publica Recetas - Red social de recetas" class="portfolio__img">
-                    <div class="portfolio__info">
-                        <div class="portfolio__info-wrapper">
-                            <h3 class="portfolio__title">Publica Recetas</h3>
-                            <p class="portfolio__description">
-                                Red social de recetas con Vue 3, Express y SQLite: publicación de recetas,
-                                me gusta, comentarios, favoritos y perfiles públicos.
-                            </p>
-                            <button type="button" class="portfolio__manual js-pdf-view"
-                                data-pdf="assets/documents/manuales/Manual-Funcionalidad-PublicaRecetas.pdf"
-                                data-title="Manual de Funcionalidad · Publica Recetas">
-                                <i class="ri-book-open-line"></i> Ver manual
-                            </button>
-                        </div>
-                    </div>
-                    <a href="https://github.com/luis3698" target="_blank" class="portfolio__link" aria-label="Ver en GitHub">
-                        <i class="ri-external-link-line"></i>
-                    </a>
-                </div>
-
-                <div class="portfolio__project">
-                    <div class="portfolio__overlay"></div>
-                    <img src="assets/img/iptv-desktop.svg" alt="IPTV Desktop - Reproductor IPTV para Windows, Google TV y mando Android" class="portfolio__img">
-                    <div class="portfolio__info">
-                        <div class="portfolio__info-wrapper">
-                            <h3 class="portfolio__title">IPTV · Reproductor multiplataforma</h3>
-                            <p class="portfolio__description">
-                                Reproductor IPTV para Windows, aplicación para televisores con Google TV
-                                y mando a distancia para Android.
-                            </p>
-                            <a href="https://luis3698.github.io/web-iptv/" target="_blank" rel="noopener"
-                                class="portfolio__manual">
-                                <i class="ri-external-link-line"></i> Ver página de producto
-                            </a>
-                        </div>
-                    </div>
-                    <a href="https://luis3698.github.io/web-iptv/" target="_blank" rel="noopener" class="portfolio__link" aria-label="Ver página de producto y descargas">
-                        <i class="ri-external-link-line"></i>
-                    </a>
-                </div>
-
-                <div class="portfolio__project">
-                    <div class="portfolio__overlay"></div>
-                    <img src="assets/img/gymmanager-lite.svg" alt="GymManager Lite - Sistema de gestión de gimnasio en Python y SQL" class="portfolio__img">
-                    <div class="portfolio__info">
-                        <div class="portfolio__info-wrapper">
-                            <h3 class="portfolio__title">GymManager Lite</h3>
-                            <p class="portfolio__description">
-                                Gestión de gimnasio: inscripciones, venta con stock, devoluciones y control
-                                de acceso facial. Flask + SQLite, con instalador para Windows.
-                            </p>
-                            <a href="https://github.com/luis3698/gym-lite" target="_blank" rel="noopener"
-                                class="portfolio__manual">
-                                <i class="ri-github-line"></i> Ver en GitHub
-                            </a>
-                        </div>
-                    </div>
-                    <a href="https://github.com/luis3698/gym-lite" target="_blank" class="portfolio__link" aria-label="Ver en GitHub">
-                        <i class="ri-external-link-line"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!--===================== certifications =====================-->
-        <section class="testimonial section section-bg">
-            <div class="section__header container">
-                <span class="section__subtitle">Títulos</span>
-                <h2 class="section__title">Mis certificaciones</h2>
-            </div>
-            <div class="testimonial__wrapper container swiper">
-                <div class="swiper-wrapper">
-
-                    <a href="assets/documents/Certificado Bootcamp Programación.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-code-box-fill"></i></div>
-                        <h3 class="cert__title">Bootcamp de Programación</h3>
-                        <span class="cert__meta">MinTIC &amp; ANDES · 2024</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/certificado Vue js 3 udemy.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-vuejs-fill"></i></div>
-                        <h3 class="cert__title">Vue.js 3 + MEVN</h3>
-                        <span class="cert__meta">Udemy · 2023</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/Luis Gerardo Mancilla Gamboa - Curso - Alura.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-terminal-box-fill"></i></div>
-                        <h3 class="cert__title">Lógica de Programación</h3>
-                        <span class="cert__meta">Alura · 2022</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/certificado CURSO DE TESTING DE SOFTWARE QA – BÁSICO .pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-bug-fill"></i></div>
-                        <h3 class="cert__title">Testing de Software QA</h3>
-                        <span class="cert__meta">Academia QA · 2022</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/certificado sqa cemillero.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-checkbox-multiple-fill"></i></div>
-                        <h3 class="cert__title">Pruebas Automatizadas (SQA)</h3>
-                        <span class="cert__meta">Semillero SQA · 2021</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/certificadoTransformación digital para el empleo.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-global-fill"></i></div>
-                        <h3 class="cert__title">Transformación Digital</h3>
-                        <span class="cert__meta">Google Activate · 2022</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/certificado Digitaliza paso a paso tu negocio con herramientas de Google.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-line-chart-fill"></i></div>
-                        <h3 class="cert__title">Analytics y Marketing Digital</h3>
-                        <span class="cert__meta">Google</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/MARKETING DIGITAL.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-megaphone-fill"></i></div>
-                        <h3 class="cert__title">Marketing Digital</h3>
-                        <span class="cert__meta">SENA · 2020</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/INGLES PRE INTERMEDIO - NIVEL 1.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-translate-2"></i></div>
-                        <h3 class="cert__title">Inglés (Niveles 1 al 4)</h3>
-                        <span class="cert__meta">SENA · 2022</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                    <a href="assets/documents/COMUNICACION EN FRANCES PARA SITUACIONES COTIDIANAS.pdf" class="cert__card swiper-slide js-pdf-view">
-                        <div class="cert__icon"><i class="ri-chat-voice-fill"></i></div>
-                        <h3 class="cert__title">Comunicación en Francés</h3>
-                        <span class="cert__meta">SENA · 2017</span>
-                        <span class="cert__view"><i class="ri-file-pdf-2-line"></i> Ver certificado</span>
-                    </a>
-
-                </div>
-                <div class="swiper-pagination"></div>
-            </div>
-        </section>
-
-        <!--===================== blog =====================-->
-        <!-- <section id="blog" class="blog section">
-            <div class="section__header container">
-                <span class="section__subtitle">My Blog</span>
-                <h2 class="section__title">Latest Posts & News</h2>
-            </div>
-            <div class="d-grid blog__wrapper container">
-                <div class="blog__post">
-                    <div class="blog__img-wrapper">
-                        <img src="assets/img/blog1.jpg" alt="" class="blog__img">
-                        <span class="blog__category">UI/UX Design</span>
-                    </div>
-                    <div class="blog__content">
-                        <h3 class="blog__title">10 UI/UX Design trends that made for 2023</h3>
-                        <p class="blog__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum
-                            nihil quam velit ipsam possimus.
+                <div class="about__body">
+                    <div class="about__text">
+                        <p>
+                            Soy Ingeniero de Sistemas (Uniremington) y Tecnólogo en Análisis y Desarrollo de Sistemas de
+                            Información (SENA). He trabajado en desarrollo web, soporte técnico, administración de
+                            redes y manejo de bases de datos, en empresa privada, como independiente y en el sector
+                            público.
                         </p>
-                        <a href="javascript:void(0)" class="blog__link">
-                            Read More
-                            <i class="ri-arrow-right-s-line"></i>
-                        </a>
+                        <p>
+                            Me enfoco en soluciones que se puedan usar desde el primer día: interfaces claras,
+                            procesos ordenados y documentación para quien va a operar el sistema. Cada proyecto de este
+                            portafolio incluye su manual de funcionalidad.
+                        </p>
+
+                        <h3 class="about__subtitle">Cómo trabajo</h3>
+                        <ul class="traits">
+                            <li><i class="ri-search-eye-line" aria-hidden="true"></i> Pensamiento analítico y resolución
+                                de problemas</li>
+                            <li><i class="ri-team-line" aria-hidden="true"></i> Trabajo en equipo y comunicación
+                                efectiva</li>
+                            <li><i class="ri-refresh-line" aria-hidden="true"></i> Adaptabilidad a nuevos entornos
+                                tecnológicos</li>
+                            <li><i class="ri-book-2-line" aria-hidden="true"></i> Aprendizaje continuo</li>
+                            <li><i class="ri-focus-3-line" aria-hidden="true"></i> Orientación a resultados</li>
+                        </ul>
                     </div>
+
+                    <aside class="profile-card" aria-label="Datos personales">
+                        <dl class="profile-card__list">
+                            <div>
+                                <dt><i class="ri-map-pin-2-line" aria-hidden="true"></i> Ubicación</dt>
+                                <dd>San Gil, Santander, Colombia</dd>
+                            </div>
+                            <div>
+                                <dt><i class="ri-translate-2" aria-hidden="true"></i> Idiomas</dt>
+                                <dd>Español nativo, inglés básico (A2)</dd>
+                            </div>
+                            <div>
+                                <dt><i class="ri-briefcase-4-line" aria-hidden="true"></i> Modalidad</dt>
+                                <dd>Presencial, híbrido o remoto</dd>
+                            </div>
+                            <div>
+                                <dt><i class="ri-mail-line" aria-hidden="true"></i> Correo</dt>
+                                <dd><a href="mailto:luisgerardomancilla3698@gmail.com">luisgerardomancilla3698@gmail.com</a>
+                                </dd>
+                            </div>
+                        </dl>
+                        <a href="assets/documents/CV-Luis-Gerardo-Mancilla.pdf" class="btn btn--primary btn--block"
+                            target="_blank" rel="noopener">
+                            <i class="ri-download-2-line" aria-hidden="true"></i> Descargar hoja de vida (PDF)
+                        </a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!--===================== Experiencia =====================-->
+        <section id="experience" class="section section--tinted">
+            <div class="container">
+                <header class="section__header">
+                    <h2 class="section__title">Experiencia</h2>
+                    <p class="section__lead">Del soporte técnico en 2017 al análisis de datos y el desarrollo de
+                        software hoy.</p>
+                </header>
+
+                <ol class="timeline">
+                    <li class="timeline__item timeline__item--current">
+                        <div class="timeline__date">
+                            <span>Ene 2024</span>
+                            <span>Actualidad</span>
+                        </div>
+                        <article class="timeline__card">
+                            <h3 class="timeline__role">Analista de Datos y Sistematizador</h3>
+                            <p class="timeline__company">Secretaría de Tránsito</p>
+                            <ul class="timeline__list">
+                                <li>Sistematización y organización de información administrativa.</li>
+                                <li>Actualización y gestión de bases de datos.</li>
+                                <li>Soporte técnico preventivo y correctivo a equipos de cómputo.</li>
+                                <li>Mantenimiento y soporte de software administrativo.</li>
+                                <li>Capacitación y acompañamiento a usuarios en herramientas tecnológicas.</li>
+                                <li>Optimización de procesos internos mediante herramientas informáticas.</li>
+                            </ul>
+                        </article>
+                    </li>
+                    <li class="timeline__item">
+                        <div class="timeline__date">
+                            <span>Ene 2023</span>
+                            <span>Dic 2023</span>
+                        </div>
+                        <article class="timeline__card">
+                            <h3 class="timeline__role">Programador Web Freelance</h3>
+                            <p class="timeline__company">Independiente</p>
+                            <ul class="timeline__list">
+                                <li>Desarrollo de aplicaciones web personalizadas según los requerimientos de cada
+                                    cliente.</li>
+                                <li>Implementación de soluciones tecnológicas a la medida.</li>
+                                <li>Optimización y mantenimiento de código fuente.</li>
+                                <li>Diseño y mejora de interfaces web responsivas.</li>
+                            </ul>
+                        </article>
+                    </li>
+                    <li class="timeline__item">
+                        <div class="timeline__date">
+                            <span>Ago 2020</span>
+                            <span>Jul 2021</span>
+                        </div>
+                        <article class="timeline__card">
+                            <h3 class="timeline__role">Auxiliar en Compra y Venta</h3>
+                            <p class="timeline__company">British American Tobacco</p>
+                            <ul class="timeline__list">
+                                <li>Gestión y control de inventarios con software empresarial.</li>
+                                <li>Apoyo técnico en procesos administrativos y tecnológicos.</li>
+                                <li>Organización y control de información comercial.</li>
+                            </ul>
+                        </article>
+                    </li>
+                    <li class="timeline__item">
+                        <div class="timeline__date">
+                            <span>Ene 2019</span>
+                            <span>Dic 2019</span>
+                        </div>
+                        <article class="timeline__card">
+                            <h3 class="timeline__role">Programador Front-End</h3>
+                            <p class="timeline__company">Tecnoparque SENA</p>
+                            <ul class="timeline__list">
+                                <li>Desarrollo de interfaces web dinámicas y responsivas.</li>
+                                <li>Elaboración de documentación técnica y manuales de usuario.</li>
+                                <li>Apoyo en pruebas y mejoras de aplicaciones web.</li>
+                            </ul>
+                        </article>
+                    </li>
+                    <li class="timeline__item">
+                        <div class="timeline__date">
+                            <span>Ene 2017</span>
+                            <span>Dic 2017</span>
+                        </div>
+                        <article class="timeline__card">
+                            <h3 class="timeline__role">Técnico en Sistemas</h3>
+                            <p class="timeline__company">INPEC / SENA</p>
+                            <ul class="timeline__list">
+                                <li>Soporte técnico de hardware y software.</li>
+                                <li>Mantenimiento preventivo y correctivo de equipos.</li>
+                                <li>Configuración y mantenimiento básico de redes.</li>
+                                <li>Elaboración de documentación técnica.</li>
+                            </ul>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!--===================== Proyectos =====================-->
+        <section id="projects" class="section">
+            <div class="container">
+                <header class="section__header section__header--split">
+                    <div>
+                        <h2 class="section__title">Proyectos</h2>
+                        <p class="section__lead">Sistemas completos, con roles de usuario y manual de funcionalidad.
+                            Abre el manual para recorrer cada módulo.</p>
+                    </div>
+                    <div class="filters" role="group" aria-label="Filtrar proyectos">
+                        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Todos</button>
+                        <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
+                        <button type="button" class="filter" data-filter="desktop" aria-pressed="false">Escritorio y
+                            TV</button>
+                    </div>
+                </header>
+
+                <div class="projects" id="projects-grid">
+                    <article class="project" data-category="web">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/documents/manuales/SIGR.png" loading="lazy" width="1919" height="919"
+                                alt="Panel de control de SIGR con ventas por hora, ocupación de mesas y alertas de stock">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">SIGR, gestión para restaurantes</h3>
+                            <p class="project__description">Sistema integral con backoffice de administrador, comandero
+                                del mesero, pantalla de cocina y barra (KDS) y punto de venta del cajero. Incluye
+                                inventario, recetas, auditoría y reportes.</p>
+                            <ul class="tags" aria-label="Características">
+                                <li>Punto de venta</li>
+                                <li>KDS de cocina</li>
+                                <li>Roles y permisos</li>
+                                <li>Inventario</li>
+                            </ul>
+                            <div class="project__actions">
+                                <button type="button" class="btn btn--small btn--primary js-pdf-view"
+                                    data-pdf="assets/documents/manuales/Manual_Funcionalidad_SIGR.pdf"
+                                    data-title="Manual de funcionalidad: SIGR">
+                                    <i class="ri-book-open-line" aria-hidden="true"></i> Ver manual
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="web">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/documents/manuales/GymManager Pro.png" loading="lazy"
+                                alt="Pantalla principal de GymManager Pro">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">GymManager Pro</h3>
+                            <p class="project__description">Gestión de gimnasios con cuatro roles: administrador, caja,
+                                entrenador y cliente. Controla membresías, pagos y accesos a la sede.</p>
+                            <ul class="tags" aria-label="Características">
+                                <li>Membresías</li>
+                                <li>Pagos</li>
+                                <li>Control de acceso</li>
+                                <li>4 roles</li>
+                            </ul>
+                            <div class="project__actions">
+                                <button type="button" class="btn btn--small btn--primary js-pdf-view"
+                                    data-pdf="assets/documents/manuales/Manual de Funcionalidad - GymManager Pro.pdf"
+                                    data-title="Manual de funcionalidad: GymManager Pro">
+                                    <i class="ri-book-open-line" aria-hidden="true"></i> Ver manual
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="web">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/documents/manuales/Golden Cat.png" loading="lazy"
+                                alt="Portal del huésped del hotel Golden Cat">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Golden Cat, gestión hotelera</h3>
+                            <p class="project__description">Hotel boutique con portal del huésped, área del cliente
+                                para reservas y panel de administración.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Vue 2</li>
+                                <li>Vuetify</li>
+                                <li>Express</li>
+                                <li>Sequelize</li>
+                            </ul>
+                            <div class="project__actions">
+                                <button type="button" class="btn btn--small btn--primary js-pdf-view"
+                                    data-pdf="assets/documents/manuales/Manual_Funcionalidad_Golden_Cat.pdf"
+                                    data-title="Manual de funcionalidad: Golden Cat">
+                                    <i class="ri-book-open-line" aria-hidden="true"></i> Ver manual
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="web">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/documents/manuales/Publica Recetas.png" loading="lazy"
+                                alt="Muro de recetas de la red social Publica Recetas">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Publica Recetas</h3>
+                            <p class="project__description">Red social de cocina: publicación de recetas, me gusta,
+                                comentarios, favoritos y perfiles públicos.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Vue 3</li>
+                                <li>Express</li>
+                                <li>SQLite</li>
+                            </ul>
+                            <div class="project__actions">
+                                <button type="button" class="btn btn--small btn--primary js-pdf-view"
+                                    data-pdf="assets/documents/manuales/Manual-Funcionalidad-PublicaRecetas.pdf"
+                                    data-title="Manual de funcionalidad: Publica Recetas">
+                                    <i class="ri-book-open-line" aria-hidden="true"></i> Ver manual
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="desktop">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/img/iptv-desktop.svg" loading="lazy"
+                                alt="Reproductor IPTV con lista de canales">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">IPTV, reproductor multiplataforma</h3>
+                            <p class="project__description">Reproductor IPTV para Windows, aplicación para televisores
+                                con Google TV y un mando a distancia para Android.</p>
+                            <ul class="tags" aria-label="Plataformas">
+                                <li>Windows</li>
+                                <li>Google TV</li>
+                                <li>Android</li>
+                            </ul>
+                            <div class="project__actions">
+                                <a href="https://luis3698.github.io/web-iptv/" target="_blank" rel="noopener"
+                                    class="btn btn--small btn--primary">
+                                    <i class="ri-external-link-line" aria-hidden="true"></i> Página y descargas
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="desktop">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/img/gymmanager-lite.svg" loading="lazy"
+                                alt="Pantalla de GymManager Lite con inscripciones y ventas">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">GymManager Lite</h3>
+                            <p class="project__description">Inscripciones, venta con control de stock, devoluciones y
+                                control de acceso facial. Se instala en Windows con un instalador propio.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Python</li>
+                                <li>Flask</li>
+                                <li>SQLite</li>
+                                <li>Reconocimiento facial</li>
+                            </ul>
+                            <div class="project__actions">
+                                <a href="https://github.com/luis3698/gym-lite" target="_blank" rel="noopener"
+                                    class="btn btn--small btn--primary">
+                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
 
-                <div class="blog__post">
-                    <div class="blog__img-wrapper">
-                        <img src="assets/img/blog2.jpg" alt="" class="blog__img">
-                        <span class="blog__category">UI/UX Design</span>
-                    </div>
-                    <div class="blog__content">
-                        <h3 class="blog__title">The 5 most used prototyping tools for UI/UX Designers in 2023</h3>
-                        <p class="blog__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum
-                            nihil quam velit ipsam possimus.
-                        </p>
-                        <a href="javascript:void(0)" class="blog__link">
-                            Read More
-                            <i class="ri-arrow-right-s-line"></i>
-                        </a>
-                    </div>
+                <div class="more-projects">
+                    <h3 class="more-projects__title">Otros desarrollos</h3>
+                    <ul class="more-projects__list">
+                        <li>
+                            <strong>Sistema de comanda POS</strong>
+                            <span>Comandas para restaurante con módulos de cocina, caja, administrador y meseros. Vue.js
+                                y Firebase.</span>
+                        </li>
+                        <li>
+                            <strong>Gestión documental con QR</strong>
+                            <span>Control de carpetas con códigos QR: escaneo, préstamos y reportes. Python.</span>
+                        </li>
+                        <li>
+                            <strong>Inventario CRUD</strong>
+                            <span>Gestión de inventario con control de stock, autenticación y reportes.</span>
+                        </li>
+                        <li>
+                            <strong>Aplicaciones administrativas</strong>
+                            <span>Herramientas web a la medida para automatizar procesos de oficina.</span>
+                        </li>
+                    </ul>
+                    <a href="https://github.com/luis3698" target="_blank" rel="noopener" class="link">
+                        <i class="ri-github-line" aria-hidden="true"></i> Ver todos los repositorios en GitHub
+                    </a>
                 </div>
+            </div>
+        </section>
 
-                <div class="blog__post">
-                    <div class="blog__img-wrapper">
-                        <img src="assets/img/blog3.jpg" alt="" class="blog__img">
-                        <span class="blog__category">Web Development</span>
+        <!--===================== Habilidades =====================-->
+        <section id="skills" class="section section--tinted">
+            <div class="container">
+                <header class="section__header">
+                    <h2 class="section__title">Habilidades técnicas</h2>
+                    <p class="section__lead">Las herramientas con las que construí los proyectos de arriba y con las
+                        que trabajo a diario.</p>
+                </header>
+
+                <div class="skills">
+                    <div class="skills__group">
+                        <h3 class="skills__title"><i class="ri-code-s-slash-line" aria-hidden="true"></i> Lenguajes</h3>
+                        <ul class="skills__list">
+                            <li><img src="assets/img/javascript-logo.svg" alt="" loading="lazy"> JavaScript</li>
+                            <li><img src="assets/img/python-svgrepo-com.svg" alt="" loading="lazy"> Python</li>
+                            <li><img src="assets/img/html-logo.svg" alt="" loading="lazy"> HTML5</li>
+                            <li><img src="assets/img/css-logo.svg" alt="" loading="lazy"> CSS3</li>
+                        </ul>
                     </div>
-                    <div class="blog__content">
-                        <h3 class="blog__title">React vs Vue: Which is Better and Why?</h3>
-                        <p class="blog__description">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum
-                            nihil quam velit ipsam possimus.
-                        </p>
-                        <a href="javascript:void(0)" class="blog__link">
-                            Read More
-                            <i class="ri-arrow-right-s-line"></i>
-                        </a>
+                    <div class="skills__group">
+                        <h3 class="skills__title"><i class="ri-stack-line" aria-hidden="true"></i> Frameworks y
+                            librerías</h3>
+                        <ul class="skills__list">
+                            <li><img src="assets/img/vue-logo.svg" alt="" loading="lazy"> Vue.js</li>
+                            <li><img src="assets/img/vuetify-logo.svg" alt="" loading="lazy"> Vuetify</li>
+                            <li><img src="assets/img/nodejs-logo.svg" alt="" loading="lazy"> Node.js y Express</li>
+                            <li><img src="assets/img/bootstrap-logo.svg" alt="" loading="lazy"> Bootstrap</li>
+                            <li><i class="ri-flask-line skills__glyph" aria-hidden="true"></i> Flask</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3 class="skills__title"><i class="ri-database-2-line" aria-hidden="true"></i> Bases de datos
+                        </h3>
+                        <ul class="skills__list">
+                            <li><img src="assets/img/mysql-logo-svgrepo-com.svg" alt="" loading="lazy"> MySQL</li>
+                            <li><img src="assets/img/sqlserver.svg" alt="" loading="lazy"> SQL Server</li>
+                            <li><img src="assets/img/mongodb.svg" alt="" loading="lazy"> MongoDB</li>
+                            <li><img src="assets/img/firebase.svg" alt="" loading="lazy"> Firebase</li>
+                            <li><i class="ri-database-line skills__glyph" aria-hidden="true"></i> SQLite</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3 class="skills__title"><i class="ri-tools-line" aria-hidden="true"></i> Herramientas</h3>
+                        <ul class="skills__list">
+                            <li><img src="assets/img/git.svg" alt="" loading="lazy"> Git</li>
+                            <li><img src="assets/img/github-svgrepo-com.svg" alt="" loading="lazy" class="invert-dark">
+                                GitHub</li>
+                            <li><img src="assets/img/visual-studio-code-svgrepo-com.svg" alt="" loading="lazy"> VS Code
+                            </li>
+                            <li><img src="assets/img/postman-icon-svgrepo-com.svg" alt="" loading="lazy"> Postman</li>
+                            <li><i class="ri-file-excel-2-line skills__glyph" aria-hidden="true"></i> Microsoft Office
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="skills__group skills__group--wide">
+                        <h3 class="skills__title"><i class="ri-server-line" aria-hidden="true"></i> Infraestructura y
+                            soporte</h3>
+                        <ul class="skills__list">
+                            <li><i class="ri-cpu-line skills__glyph" aria-hidden="true"></i> Mantenimiento de hardware
+                            </li>
+                            <li><i class="ri-router-line skills__glyph" aria-hidden="true"></i> Configuración de redes
+                            </li>
+                            <li><i class="ri-customer-service-2-line skills__glyph" aria-hidden="true"></i> Soporte de
+                                primer y segundo nivel</li>
+                            <li><i class="ri-bug-line skills__glyph" aria-hidden="true"></i> Pruebas de software (QA)
+                            </li>
+                            <li><i class="ri-file-text-line skills__glyph" aria-hidden="true"></i> Documentación
+                                técnica</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </section> -->
+        </section>
 
-        <!--===================== Contact =====================-->
-        <section id="contact" class="contact section section-bg">
-            <div class="section__header container">
-                <span class="section__subtitle">Hablemos</span>
-                <h2 class="section__title">¿Tienes una idea para un proyecto? No dudes en contactarme</h2>
+        <!--===================== Servicios =====================-->
+        <section id="services" class="section">
+            <div class="container">
+                <header class="section__header">
+                    <h2 class="section__title">Servicios</h2>
+                    <p class="section__lead">Para empresas, negocios y entidades que necesitan software propio o
+                        alguien que mantenga su tecnología al día.</p>
+                </header>
+
+                <div class="services">
+                    <article class="service">
+                        <i class="ri-window-2-line service__icon" aria-hidden="true"></i>
+                        <h3 class="service__title">Aplicaciones web a la medida</h3>
+                        <p>Sistemas de gestión, puntos de venta y portales con roles de usuario, adaptados a celular,
+                            tableta y computador.</p>
+                    </article>
+                    <article class="service">
+                        <i class="ri-database-2-line service__icon" aria-hidden="true"></i>
+                        <h3 class="service__title">Datos y sistematización</h3>
+                        <p>Organización de información administrativa, diseño y mantenimiento de bases de datos y
+                            reportes para tomar decisiones.</p>
+                    </article>
+                    <article class="service">
+                        <i class="ri-customer-service-2-line service__icon" aria-hidden="true"></i>
+                        <h3 class="service__title">Soporte y análisis TI</h3>
+                        <p>Atención de primer y segundo nivel a usuarios y equipos, y capacitación en las herramientas
+                            que usa tu equipo.</p>
+                    </article>
+                    <article class="service">
+                        <i class="ri-router-line service__icon" aria-hidden="true"></i>
+                        <h3 class="service__title">Redes y equipos de cómputo</h3>
+                        <p>Configuración y monitoreo de redes, y mantenimiento preventivo y correctivo de hardware y
+                            software.</p>
+                    </article>
+                </div>
             </div>
-            <div class="d-grid contact__wrapper container">
+        </section>
 
+        <!--===================== Formación =====================-->
+        <section id="education" class="section section--tinted">
+            <div class="container">
+                <header class="section__header">
+                    <h2 class="section__title">Formación y certificaciones</h2>
+                    <p class="section__lead">Puedes abrir cada diploma o certificado para verlo aquí mismo.</p>
+                </header>
 
+                <div class="degrees">
+                    <a href="assets/documents/diploma ingenieria de sistemas.pdf" class="degree js-pdf-view"
+                        data-title="Diploma: Ingeniería de Sistemas">
+                        <i class="ri-graduation-cap-line degree__icon" aria-hidden="true"></i>
+                        <span class="degree__level">Profesional</span>
+                        <h3 class="degree__title">Ingeniería de Sistemas</h3>
+                        <span class="degree__place">Corporación Universitaria Remington</span>
+                        <span class="degree__view">Ver diploma <i class="ri-eye-line" aria-hidden="true"></i></span>
+                    </a>
+                    <a href="assets/documents/diploma tecnologo.pdf" class="degree js-pdf-view"
+                        data-title="Diploma: Tecnólogo en Análisis y Desarrollo de Sistemas de Información">
+                        <i class="ri-computer-line degree__icon" aria-hidden="true"></i>
+                        <span class="degree__level">Tecnólogo</span>
+                        <h3 class="degree__title">Análisis y Desarrollo de Sistemas de Información</h3>
+                        <span class="degree__place">SENA</span>
+                        <span class="degree__view">Ver diploma <i class="ri-eye-line" aria-hidden="true"></i></span>
+                    </a>
+                    <a href="assets/documents/certificado tecnico en sistemas.pdf" class="degree js-pdf-view"
+                        data-title="Certificado: Técnico en Sistemas">
+                        <i class="ri-tools-line degree__icon" aria-hidden="true"></i>
+                        <span class="degree__level">Técnico</span>
+                        <h3 class="degree__title">Técnico en Sistemas</h3>
+                        <span class="degree__place">SENA</span>
+                        <span class="degree__view">Ver certificado <i class="ri-eye-line" aria-hidden="true"></i></span>
+                    </a>
+                </div>
 
+                <h3 class="certs__heading">Cursos y certificaciones</h3>
+                <ul class="certs" id="certs">
+                    <li class="cert">
+                        <span class="cert__year">2024</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Bootcamp de Programación</h4>
+                            <span class="cert__issuer">MinTIC y Universidad de los Andes</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/Certificado Bootcamp Programación.pdf"
+                            data-title="Bootcamp de Programación" aria-label="Ver certificado: Bootcamp de Programación">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2023</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Vue.js 3 + MEVN</h4>
+                            <span class="cert__issuer">Udemy</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/certificado Vue js 3 udemy.pdf" data-title="Vue.js 3 + MEVN"
+                            aria-label="Ver certificado: Vue.js 3 + MEVN">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2022</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Programación Básica</h4>
+                            <span class="cert__issuer">Platzi, 34 horas</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/diploma-basico-programacion.pdf" data-title="Programación Básica"
+                            aria-label="Ver certificado: Programación Básica">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2022</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Lógica de Programación</h4>
+                            <span class="cert__issuer">Alura</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/Luis Gerardo Mancilla Gamboa - Curso - Alura.pdf"
+                            data-title="Lógica de Programación" aria-label="Ver certificado: Lógica de Programación">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2022</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Testing de Software QA</h4>
+                            <span class="cert__issuer">Academia QA</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/certificado CURSO DE TESTING DE SOFTWARE QA – BÁSICO .pdf"
+                            data-title="Testing de Software QA" aria-label="Ver certificado: Testing de Software QA">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2022</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Transformación Digital para el Empleo</h4>
+                            <span class="cert__issuer">Google Actívate</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/certificadoTransformación digital para el empleo.pdf"
+                            data-title="Transformación Digital para el Empleo"
+                            aria-label="Ver certificado: Transformación Digital para el Empleo">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert cert--multi">
+                        <span class="cert__year">2022</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Inglés, niveles 1 al 4</h4>
+                            <span class="cert__issuer">SENA</span>
+                        </div>
+                        <div class="cert__levels" role="group" aria-label="Certificados de inglés por nivel">
+                            <button type="button" class="js-pdf-view"
+                                data-pdf="assets/documents/INGLES PRE INTERMEDIO - NIVEL 1.pdf"
+                                data-title="Inglés, nivel 1" aria-label="Ver certificado de inglés nivel 1">1</button>
+                            <button type="button" class="js-pdf-view"
+                                data-pdf="assets/documents/INGLES BASICO - NIVEL 2.pdf" data-title="Inglés, nivel 2"
+                                aria-label="Ver certificado de inglés nivel 2">2</button>
+                            <button type="button" class="js-pdf-view"
+                                data-pdf="assets/documents/INGLES BASICO - NIVEL 3.pdf" data-title="Inglés, nivel 3"
+                                aria-label="Ver certificado de inglés nivel 3">3</button>
+                            <button type="button" class="js-pdf-view"
+                                data-pdf="assets/documents/INGLES BASICO - NIVEL 4.pdf" data-title="Inglés, nivel 4"
+                                aria-label="Ver certificado de inglés nivel 4">4</button>
+                        </div>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2021</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Pruebas Automatizadas (SQA)</h4>
+                            <span class="cert__issuer">Semillero SQA</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/certificado sqa cemillero.pdf"
+                            data-title="Pruebas Automatizadas (SQA)"
+                            aria-label="Ver certificado: Pruebas Automatizadas (SQA)">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2020</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Marketing Digital</h4>
+                            <span class="cert__issuer">SENA</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/MARKETING DIGITAL.pdf" data-title="Marketing Digital"
+                            aria-label="Ver certificado: Marketing Digital">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2019</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Analytics y Marketing Digital</h4>
+                            <span class="cert__issuer">Google</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/certificado Digitaliza paso a paso tu negocio con herramientas de Google.pdf"
+                            data-title="Analytics y Marketing Digital"
+                            aria-label="Ver certificado: Analytics y Marketing Digital">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2017</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Comunicación en Francés</h4>
+                            <span class="cert__issuer">SENA</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/COMUNICACION EN FRANCES PARA SITUACIONES COTIDIANAS.pdf"
+                            data-title="Comunicación en Francés" aria-label="Ver certificado: Comunicación en Francés">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li class="cert">
+                        <span class="cert__year">2016</span>
+                        <div class="cert__info">
+                            <h4 class="cert__title">Sensibilización al Turismo de Aventura</h4>
+                            <span class="cert__issuer">SENA</span>
+                        </div>
+                        <button type="button" class="cert__open js-pdf-view"
+                            data-pdf="assets/documents/SENSIBILIZACION AL TURISMO DE AVENTURA.pdf"
+                            data-title="Sensibilización al Turismo de Aventura"
+                            aria-label="Ver certificado: Sensibilización al Turismo de Aventura">
+                            <i class="ri-eye-line" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
+        <!--===================== Contacto =====================-->
+        <section id="contact" class="section">
+            <div class="container contact">
+                <div class="contact__intro">
+                    <h2 class="section__title">Hablemos de tu proyecto</h2>
+                    <p class="section__lead">Cuéntame qué necesitas: una aplicación, ordenar tu información o soporte
+                        para tu equipo. Respondo en uno o dos días hábiles.</p>
 
-                <form action="https://formsubmit.co/luisgerardomancilla3698@gmail.com" method="POST"class="contact__form">
-                    <div class="form__group">
-                        <label for="" class="form__label">Nombre</label>
-                        <input type="text"  class="form__input" name="name" required>
+                    <ul class="contact__list">
+                        <li>
+                            <i class="ri-mail-line" aria-hidden="true"></i>
+                            <div>
+                                <span class="contact__label">Correo</span>
+                                <a href="mailto:luisgerardomancilla3698@gmail.com"
+                                    class="contact__value">luisgerardomancilla3698@gmail.com</a>
+                            </div>
+                            <button type="button" class="icon-btn icon-btn--small" id="copy-email"
+                                data-copy="luisgerardomancilla3698@gmail.com" aria-label="Copiar correo">
+                                <i class="ri-file-copy-line" aria-hidden="true"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <i class="ri-whatsapp-line" aria-hidden="true"></i>
+                            <div>
+                                <span class="contact__label">Teléfono y WhatsApp</span>
+                                <a href="https://wa.me/573209474749" target="_blank" rel="noopener"
+                                    class="contact__value">+57 320 947 4749</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ri-linkedin-box-line" aria-hidden="true"></i>
+                            <div>
+                                <span class="contact__label">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/luis-mancilla-750327374/" target="_blank"
+                                    rel="noopener" class="contact__value">luis-mancilla-750327374</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ri-github-line" aria-hidden="true"></i>
+                            <div>
+                                <span class="contact__label">GitHub</span>
+                                <a href="https://github.com/luis3698" target="_blank" rel="noopener"
+                                    class="contact__value">github.com/luis3698</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ri-map-pin-2-line" aria-hidden="true"></i>
+                            <div>
+                                <span class="contact__label">Ubicación</span>
+                                <span class="contact__value">San Gil, Santander, Colombia</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <form action="https://formsubmit.co/luisgerardomancilla3698@gmail.com" method="POST" class="form"
+                    id="contact-form" novalidate>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="cf-name" class="form__label">Nombre</label>
+                            <input id="cf-name" type="text" class="form__input" name="name" autocomplete="name"
+                                required>
+                            <span class="form__error" id="cf-name-error"></span>
+                        </div>
+                        <div class="form__group">
+                            <label for="cf-email" class="form__label">Correo electrónico</label>
+                            <input id="cf-email" type="email" class="form__input" name="email" autocomplete="email"
+                                required>
+                            <span class="form__error" id="cf-email-error"></span>
+                        </div>
                     </div>
 
                     <div class="form__group">
-                        <label for="" class="form__label">Email</label>
-                        <input type="email" class="form__input" name="email" required>
+                        <label for="cf-topic" class="form__label">Tema</label>
+                        <select id="cf-topic" class="form__input" name="tema">
+                            <option>Desarrollo de una aplicación</option>
+                            <option>Oferta laboral</option>
+                            <option>Soporte técnico o redes</option>
+                            <option>Bases de datos</option>
+                            <option>Otro</option>
+                        </select>
                     </div>
 
                     <div class="form__group">
-                        <label for="" class="form__label">Mensaje</label>
-                        <textarea class="form__input form__textarea" name="message"></textarea>
+                        <label for="cf-message" class="form__label">Mensaje</label>
+                        <textarea id="cf-message" class="form__input form__textarea" name="message" rows="6"
+                            maxlength="2000" required></textarea>
+                        <span class="form__error" id="cf-message-error"></span>
                     </div>
 
-
-                    <button type="submit" class="btn btn--primary" target="_blank">
-                        <i class="ri-send-plane-line"></i>Enviar mensaje
-                    </button>
-                    
+                    <!-- Trampa para bots: los humanos no ven este campo -->
+                    <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off"
+                        aria-hidden="true">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">
                     <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio">
+
+                    <button type="submit" class="btn btn--primary btn--block" id="cf-submit">
+                        <i class="ri-send-plane-line" aria-hidden="true"></i> Enviar mensaje
+                    </button>
+                    <p class="form__status" id="cf-status" role="status" aria-live="polite"></p>
                 </form>
-
-
-
-                <div class="d-grid contact__content">
-                    <div class="contact__info">
-                        <div class="contact__icon">
-                            <i class="ri-phone-line"></i>
-                        </div>
-                        <div class="contact__info-wrapper">
-                            <h3 class="contact__title">Teléfono:</h3>
-                            <a href="tel:+573209474749" class="contact__description">(+57) 320 947 4749</a>
-                        </div>
-                    </div>
-
-                    <div class="contact__info">
-                        <div class="contact__icon">
-                            <i class="ri-mail-line"></i>
-                        </div>
-                        <div class="contact__info-wrapper">
-                            <h3 class="contact__title">Correo electrónico:</h3>
-                            <a href="mailto:luisgerardomancilla3698@gmail.com" class="contact__description">luisgerardomancilla3698@gmail.com</a>
-                        </div>
-                    </div>
-
-                    <div class="contact__info">
-                        <div class="contact__icon">
-                            <i class="ri-linkedin-line"></i>
-                        </div>
-                        <div class="contact__info-wrapper">
-                            <h3 class="contact__title">LinkedIn:</h3>
-                            <a href="https://www.linkedin.com/in/luis-mancilla-750327374/" target="_blank" class="contact__description">luis-mancilla-750327374</a>
-                        </div>
-                    </div>
-
-                    <div class="contact__info">
-                        <div class="contact__icon">
-                            <i class="ri-github-line"></i>
-                        </div>
-                        <div class="contact__info-wrapper">
-                            <h3 class="contact__title">GitHub:</h3>
-                            <a href="https://github.com/luis3698" target="_blank" class="contact__description">github.com/luis3698</a>
-                        </div>
-                    </div>
-
-                    <div class="contact__info">
-                        <div class="contact__icon">
-                            <i class="ri-map-pin-line"></i>
-                        </div>
-                        <div class="contact__info-wrapper">
-                            <h3 class="contact__title">Ubicación:</h3>
-                            <p class="contact__description">San Gil, Santander — Colombia</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
     </main>
 
-    <!--===================== PDF Viewer Modal =====================-->
-    <div class="pdf-modal" id="pdf-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de documento">
+    <!--===================== Visor de PDF =====================-->
+    <div class="pdf-modal" id="pdf-modal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="pdf-modal-title">
         <div class="pdf-modal__overlay" data-pdf-close></div>
         <div class="pdf-modal__content">
             <div class="pdf-modal__header">
                 <h3 class="pdf-modal__title" id="pdf-modal-title">Documento</h3>
-                <button type="button" class="pdf-modal__close" data-pdf-close aria-label="Cerrar visor">
-                    <i class="ri-close-line"></i>
+                <button type="button" class="icon-btn" data-pdf-close aria-label="Cerrar visor">
+                    <i class="ri-close-line" aria-hidden="true"></i>
                 </button>
             </div>
             <div class="pdf-modal__body" id="pdf-modal-body">
@@ -933,7 +981,8 @@
                     <span class="pdf-modal__spinner"></span> Cargando documento…
                 </div>
                 <div class="pdf-modal__state pdf-modal__state--error" id="pdf-modal-error" hidden>
-                    <i class="ri-error-warning-line"></i> No se pudo cargar el documento.
+                    <i class="ri-error-warning-line" aria-hidden="true"></i> No se pudo cargar el documento. Revisa tu
+                    conexión e inténtalo de nuevo.
                 </div>
             </div>
         </div>
@@ -941,70 +990,45 @@
 
     <!--===================== Footer =====================-->
     <footer class="footer">
-        <div class="d-grid footer__wrapper container">
-            <div class="footer__content">
-                <h4 class="footer__name">Luis Gerardo Mancilla</h4>
-                <ul class="footer__list">
-                    <li class="footer__item">
-                        <a href="#home" class="footer__link">Hogar</a>
-                    </li>
-                    <li class="footer__item">
-                        <a href="#about" class="footer__link">Acerca de</a>
-                    </li>
-                    <li class="footer__item">
-                        <a href="#experience" class="footer__link">Experiencia</a>
-                    </li>
-                    <li class="footer__item">
-                        <a href="#skills" class="footer__link">Habilidades</a>
-                    </li>
-                    <li class="footer__item">
-                        <a href="#portfolio" class="footer__link">Portfolio</a>
-                    </li>
-                    <li class="footer__item">
-                        <a href="#contact" class="footer__link">Contacto</a>
-                    </li>
-                </ul>
-                <ul class="social__list">
-                    <li class="social__item">
-                        <a href="https://www.linkedin.com/in/luis-gerardo-mancilla-gamboa-750327374/" target="_blank" class="social__link" aria-label="LinkedIn">
-                            <i class="ri-linkedin-fill"></i>
-                        </a>
-                    </li>
-                    <li class="social__item">
-                        <a href="https://github.com/luis3698" target="_blank" class="social__link" aria-label="GitHub">
-                            <i class="ri-github-fill"></i>
-                        </a>
-                    </li>
-                    <li class="social__item">
-                        <a href="https://www.instagram.com/luis_3698m/" target="_blank" class="social__link" aria-label="Instagram">
-                            <i class="ri-instagram-line"></i>
-                        </a>
-                    </li>
-                    <li class="social__item">
-                        <a href="https://www.facebook.com/61550041767314" target="_blank" class="social__link" aria-label="Facebook">
-                            <i class="ri-facebook-fill"></i>
-                        </a>
-                    </li>
-                </ul>
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <span class="brand__mark">LG</span>
+                <div>
+                    <p class="footer__name">Luis Gerardo Mancilla</p>
+                    <p class="footer__tag">Ingeniero de Sistemas, San Gil, Colombia</p>
+                </div>
             </div>
+            <nav aria-label="Pie de página">
+                <ul class="footer__links">
+                    <li><a href="#about">Perfil</a></li>
+                    <li><a href="#experience">Experiencia</a></li>
+                    <li><a href="#projects">Proyectos</a></li>
+                    <li><a href="#education">Formación</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+            <ul class="social" aria-label="Redes sociales">
+                <li><a href="https://www.linkedin.com/in/luis-mancilla-750327374/" target="_blank" rel="noopener"
+                        class="social__link" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>
+                <li><a href="https://github.com/luis3698" target="_blank" rel="noopener" class="social__link"
+                        aria-label="GitHub"><i class="ri-github-fill"></i></a></li>
+                <li><a href="https://www.instagram.com/luis_3698m/" target="_blank" rel="noopener" class="social__link"
+                        aria-label="Instagram"><i class="ri-instagram-line"></i></a></li>
+                <li><a href="https://www.facebook.com/61550041767314" target="_blank" rel="noopener"
+                        class="social__link" aria-label="Facebook"><i class="ri-facebook-fill"></i></a></li>
+            </ul>
         </div>
-        <div class="footer__copyright container">
-            <p>&copy; 2026 Luis Gerardo Mancilla. Todos los derechos reservados.</p>
-        </div>
+        <p class="container footer__copy">&copy; <span id="year">2026</span> Luis Gerardo Mancilla Gamboa.</p>
     </footer>
-    <a href="#" id="scrolltop" class="scrolltop">
-        <i class="ri-arrow-up-line"></i>
+
+    <a href="#home" id="scrolltop" class="scrolltop" aria-label="Volver arriba">
+        <i class="ri-arrow-up-line" aria-hidden="true"></i>
     </a>
 
-    <!--=================== SwiperJS  ====================-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!--=================== ScrollReveal ==================-->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!--=================== Main JS ====================-->
-    <script src="assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
 </body>
 
 </html>

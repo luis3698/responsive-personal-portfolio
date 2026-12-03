@@ -2,7 +2,7 @@
 
 Sitio web personal donde presento mi perfil como Ingeniero de Sistemas, mi
 experiencia profesional, mis proyectos y mis certificaciones. Está construido
-con HTML, CSS y JavaScript puros, sin frameworks ni dependencias.
+con HTML, CSS y JavaScript puros, sin frameworks ni proceso de compilación.
 
 [![Ver el sitio](https://img.shields.io/badge/Ver%20el%20sitio-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://luis3698.github.io/responsive-personal-portfolio/)
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-22C55E?style=for-the-badge)](LICENSE)
@@ -13,21 +13,32 @@ con HTML, CSS y JavaScript puros, sin frameworks ni dependencias.
 
 | Sección | Qué muestra |
 |---|---|
-| **Inicio** | Presentación y acceso directo a mi CV en PDF |
-| **Sobre mí** | Mi perfil como Ingeniero de Sistemas y Tecnólogo en ADSI |
-| **Experiencia** | Trayectoria profesional en desarrollo, soporte y bases de datos |
-| **Habilidades** | Herramientas y tecnologías con las que trabajo |
-| **Educación** | Formación académica y titulaciones |
-| **Servicios** | Lo que ofrezco a clientes y empresas |
-| **Proyectos** | Proyectos destacados con enlaces y manuales de funcionalidad |
-| **Certificaciones** | Diplomas y certificados descargables en PDF |
-| **Contacto** | Formulario y redes para escribirme |
+| **Inicio** | Presentación, cargo actual y datos clave |
+| **Perfil** | Mi perfil profesional, forma de trabajo y datos de contacto |
+| **Experiencia** | Línea de tiempo de 2017 a hoy, con logros por puesto |
+| **Proyectos** | Seis sistemas con filtro por tipo, manuales de funcionalidad y otros desarrollos |
+| **Habilidades** | Lenguajes, frameworks, bases de datos, herramientas y soporte |
+| **Servicios** | Lo que ofrezco a empresas, negocios y entidades |
+| **Formación** | Títulos y 12 cursos y certificaciones, visibles en la página |
+| **Contacto** | Formulario que envía sin salir de la página, WhatsApp y redes |
+
+## Funciones
+
+- Tema claro y oscuro: sigue la preferencia del sistema y recuerda la elección.
+- Visor de PDF integrado para manuales, diplomas y certificados.
+- Filtro de proyectos (web, escritorio y TV).
+- Formulario de contacto con validación y envío por AJAX mediante FormSubmit.
+- Menú que resalta la sección visible y barra de progreso de lectura.
+- Accesibilidad: enlace para saltar al contenido, foco visible, etiquetas en
+  todos los campos y respeto por `prefers-reduced-motion`.
+- SEO: metadatos Open Graph y datos estructurados `Person` (schema.org).
 
 ## Tecnologías
 
 - **HTML5** — estructura y contenido semántico
-- **CSS3** — diseño responsive con Flexbox y Grid, sin frameworks
-- **JavaScript (vanilla)** — navegación, interacciones y animaciones
+- **CSS3** — diseño responsive con Grid y Flexbox, variables para el tema
+- **JavaScript (vanilla)** — navegación, filtros, formulario y visor
+- **PDF.js** y **Remix Icon** — visor de documentos e iconos, desde CDN
 - **GitHub Pages** — alojamiento y despliegue automático
 
 ## Estructura del proyecto
