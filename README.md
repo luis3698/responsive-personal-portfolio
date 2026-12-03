@@ -81,7 +81,7 @@ Cada push a `main` actualiza <https://luis3698.github.io/responsive-personal-por
 ## Contacto
 
 - **Correo:** luisgerardomancilla3698@gmail.com
-- **LinkedIn:** [luis-mancilla](https://www.linkedin.com/in/luis-mancilla-750327374/)
+- **LinkedIn:** [luis-gerardo-mancilla-gamboa](https://www.linkedin.com/in/luis-gerardo-mancilla-gamboa-750327374/)
 - **GitHub:** [@luis3698](https://github.com/luis3698)
 - **Ubicación:** San Gil, Santander, Colombia
 
