@@ -22,7 +22,8 @@
         content="Desarrollo web, soporte TI y bases de datos. Conoce mis proyectos, experiencia y certificaciones.">
     <meta property="og:url" content="https://luis3698.github.io/responsive-personal-portfolio/">
     <meta property="og:image" content="https://luis3698.github.io/responsive-personal-portfolio/assets/img/profile.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image:alt" content="Foto de Luis Gerardo Mancilla">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="assets/img/favicon.png" type="image/png">
 
@@ -400,25 +401,48 @@
                     <article class="project" data-category="web">
                         <div class="project__media">
                             <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/documents/manuales/GymManager Pro.png" loading="lazy"
-                                alt="Pantalla principal de GymManager Pro">
+                            <img src="assets/img/proyecto-aprendepixel.svg" loading="lazy"
+                                alt="Pantalla de inicio de AprendePixel con materias y progreso">
                         </div>
                         <div class="project__body">
-                            <h3 class="project__title">GymManager Pro</h3>
-                            <p class="project__description">Gestión de gimnasios con cuatro roles: administrador, caja,
-                                entrenador y cliente. Controla membresías, pagos y accesos a la sede.</p>
-                            <ul class="tags" aria-label="Características">
-                                <li>Membresías</li>
-                                <li>Pagos</li>
-                                <li>Control de acceso</li>
-                                <li>4 roles</li>
+                            <h3 class="project__title">AprendePixel</h3>
+                            <p class="project__description">Plataforma educativa con estética retro para estudiantes de primaria y secundaria en Colombia.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Nuxt 4</li>
+                                <li>MySQL</li>
+                                <li>Drizzle</li>
+                                <li>Firebase</li>
                             </ul>
                             <div class="project__actions">
-                                <button type="button" class="btn btn--small btn--primary js-pdf-view"
-                                    data-pdf="assets/documents/manuales/Manual de Funcionalidad - GymManager Pro.pdf"
-                                    data-title="Manual de funcionalidad: GymManager Pro">
-                                    <i class="ri-book-open-line" aria-hidden="true"></i> Ver manual
-                                </button>
+                                <a href="https://github.com/luis3698/aprendepixel" target="_blank" rel="noopener"
+                                    class="btn btn--small btn--primary">
+                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="desktop">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/img/gymmanager-lite.svg" loading="lazy"
+                                alt="Pantalla de GymManager Lite con inscripciones y ventas">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">GymManager Lite</h3>
+                            <p class="project__description">Inscripciones, venta con control de stock, devoluciones y
+                                control de acceso facial. Se instala en Windows con un instalador propio.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Python</li>
+                                <li>Flask</li>
+                                <li>SQLite</li>
+                                <li>Reconocimiento facial</li>
+                            </ul>
+                            <div class="project__actions">
+                                <a href="https://github.com/luis3698/gym-lite" target="_blank" rel="noopener"
+                                    class="btn btn--small btn--primary">
+                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
+                                </a>
                             </div>
                         </div>
                     </article>
@@ -426,7 +450,31 @@
                     <article class="project" data-category="web">
                         <div class="project__media">
                             <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/documents/manuales/Golden Cat.png" loading="lazy"
+                            <img src="assets/img/proyecto-colegio.jpg" loading="lazy" width="1440" height="900"
+                                alt="Sitio web institucional de un colegio campestre">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Sitio web de colegio</h3>
+                            <p class="project__description">Sitio institucional bilingüe (ES/EN) para un colegio campestre, con modo oscuro y contacto por WhatsApp.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>Bilingüe</li>
+                            </ul>
+                            <div class="project__actions">
+                                <a href="https://github.com/luis3698/Ejemplo-p-gina-web-colegio" target="_blank" rel="noopener"
+                                    class="btn btn--small btn--primary">
+                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="web">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/documents/manuales/Golden Cat.jpg" loading="lazy"
                                 alt="Portal del huésped del hotel Golden Cat">
                         </div>
                         <div class="project__body">
@@ -456,7 +504,33 @@
                     <article class="project" data-category="web">
                         <div class="project__media">
                             <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/documents/manuales/Publica Recetas.png" loading="lazy"
+                            <img src="assets/documents/manuales/GymManager Pro.png" loading="lazy"
+                                alt="Pantalla principal de GymManager Pro">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">GymManager Pro</h3>
+                            <p class="project__description">Gestión de gimnasios con cuatro roles: administrador, caja,
+                                entrenador y cliente. Controla membresías, pagos y accesos a la sede.</p>
+                            <ul class="tags" aria-label="Características">
+                                <li>Membresías</li>
+                                <li>Pagos</li>
+                                <li>Control de acceso</li>
+                                <li>4 roles</li>
+                            </ul>
+                            <div class="project__actions">
+                                <button type="button" class="btn btn--small btn--primary js-pdf-view"
+                                    data-pdf="assets/documents/manuales/Manual de Funcionalidad - GymManager Pro.pdf"
+                                    data-title="Manual de funcionalidad: GymManager Pro">
+                                    <i class="ri-book-open-line" aria-hidden="true"></i> Ver manual
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="web">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/documents/manuales/Publica Recetas.jpg" loading="lazy"
                                 alt="Muro de recetas de la red social Publica Recetas">
                         </div>
                         <div class="project__body">
@@ -513,21 +587,42 @@
                     <article class="project" data-category="desktop">
                         <div class="project__media">
                             <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/img/gymmanager-lite.svg" loading="lazy"
-                                alt="Pantalla de GymManager Lite con inscripciones y ventas">
+                            <img src="assets/img/proyecto-control-remoto.svg" loading="lazy"
+                                alt="Mando en el celular controlando la reproducción en un PC">
                         </div>
                         <div class="project__body">
-                            <h3 class="project__title">GymManager Lite</h3>
-                            <p class="project__description">Inscripciones, venta con control de stock, devoluciones y
-                                control de acceso facial. Se instala en Windows con un instalador propio.</p>
+                            <h3 class="project__title">Control remoto Android</h3>
+                            <p class="project__description">Controla desde el celular lo que se reproduce en tu PC con Windows (Spotify, VLC, streaming) por la misma red Wi-Fi.</p>
+                            <ul class="tags" aria-label="Tecnologías">
+                                <li>Kotlin</li>
+                                <li>Android</li>
+                                <li>Windows</li>
+                            </ul>
+                            <div class="project__actions">
+                                <a href="https://github.com/luis3698/Control-remoto" target="_blank" rel="noopener"
+                                    class="btn btn--small btn--primary">
+                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="desktop">
+                        <div class="project__media">
+                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <img src="assets/img/proyecto-voz-a-texto.svg" loading="lazy"
+                                alt="Transcripción de audio con dos voces detectadas">
+                        </div>
+                        <div class="project__body">
+                            <h3 class="project__title">Voz a texto</h3>
+                            <p class="project__description">Transcriptor de audio a texto con detección de voces (Voz 1 / Voz 2).</p>
                             <ul class="tags" aria-label="Tecnologías">
                                 <li>Python</li>
-                                <li>Flask</li>
-                                <li>SQLite</li>
-                                <li>Reconocimiento facial</li>
+                                <li>Whisper</li>
+                                <li>SpeechBrain</li>
                             </ul>
                             <div class="project__actions">
-                                <a href="https://github.com/luis3698/gym-lite" target="_blank" rel="noopener"
+                                <a href="https://github.com/luis3698/voz-a-texto" target="_blank" rel="noopener"
                                     class="btn btn--small btn--primary">
                                     <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
                                 </a>
@@ -538,55 +633,7 @@
                     <article class="project" data-category="web">
                         <div class="project__media">
                             <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/img/proyecto-aprendepixel.svg" loading="lazy"
-                                alt="Pantalla de inicio de AprendePixel con materias y progreso">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">AprendePixel</h3>
-                            <p class="project__description">Plataforma educativa con estética retro para estudiantes de primaria y secundaria en Colombia.</p>
-                            <ul class="tags" aria-label="Tecnologías">
-                                <li>Nuxt 4</li>
-                                <li>MySQL</li>
-                                <li>Drizzle</li>
-                                <li>Firebase</li>
-                            </ul>
-                            <div class="project__actions">
-                                <a href="https://github.com/luis3698/aprendepixel" target="_blank" rel="noopener"
-                                    class="btn btn--small btn--primary">
-                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project" data-category="web">
-                        <div class="project__media">
-                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/img/proyecto-colegio.png" loading="lazy" width="1440" height="900"
-                                alt="Sitio web institucional de un colegio campestre">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">Sitio web de colegio</h3>
-                            <p class="project__description">Sitio institucional bilingüe (ES/EN) para un colegio campestre, con modo oscuro y contacto por WhatsApp.</p>
-                            <ul class="tags" aria-label="Tecnologías">
-                                <li>HTML</li>
-                                <li>CSS</li>
-                                <li>JavaScript</li>
-                                <li>Bilingüe</li>
-                            </ul>
-                            <div class="project__actions">
-                                <a href="https://github.com/luis3698/Ejemplo-p-gina-web-colegio" target="_blank" rel="noopener"
-                                    class="btn btn--small btn--primary">
-                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project" data-category="web">
-                        <div class="project__media">
-                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/img/proyecto-pizza.png" loading="lazy" width="1440" height="900"
+                            <img src="assets/img/proyecto-pizza.jpg" loading="lazy" width="1440" height="900"
                                 alt="Página publicitaria de una pizzería">
                         </div>
                         <div class="project__body">
@@ -630,51 +677,33 @@
                         </div>
                     </article>
 
-                    <article class="project" data-category="desktop">
-                        <div class="project__media">
-                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/img/proyecto-voz-a-texto.svg" loading="lazy"
-                                alt="Transcripción de audio con dos voces detectadas">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">Voz a texto</h3>
-                            <p class="project__description">Transcriptor de audio a texto con detección de voces (Voz 1 / Voz 2).</p>
-                            <ul class="tags" aria-label="Tecnologías">
-                                <li>Python</li>
-                                <li>Whisper</li>
-                                <li>SpeechBrain</li>
-                            </ul>
-                            <div class="project__actions">
-                                <a href="https://github.com/luis3698/voz-a-texto" target="_blank" rel="noopener"
-                                    class="btn btn--small btn--primary">
-                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </article>
+                </div>
 
-                    <article class="project" data-category="desktop">
-                        <div class="project__media">
-                            <div class="project__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <img src="assets/img/proyecto-control-remoto.svg" loading="lazy"
-                                alt="Mando en el celular controlando la reproducción en un PC">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">Control remoto Android</h3>
-                            <p class="project__description">Controla desde el celular lo que se reproduce en tu PC con Windows (Spotify, VLC, streaming) por la misma red Wi-Fi.</p>
-                            <ul class="tags" aria-label="Tecnologías">
-                                <li>Kotlin</li>
-                                <li>Android</li>
-                                <li>Windows</li>
-                            </ul>
-                            <div class="project__actions">
-                                <a href="https://github.com/luis3698/Control-remoto" target="_blank" rel="noopener"
-                                    class="btn btn--small btn--primary">
-                                    <i class="ri-github-line" aria-hidden="true"></i> Código en GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </article>
+                <div class="cases">
+                    <h3 class="more-projects__title">Casos de estudio</h3>
+                    <div class="cases__grid">
+                        <article class="case">
+                            <h4 class="case__title">SIGR</h4>
+                            <p><strong>Problema.</strong> Un restaurante necesita coordinar salón, cocina, caja e inventario sin que cada área trabaje aislada.</p>
+                            <p><strong>Solución.</strong> Un solo sistema con comandero para meseros, pantallas de cocina y barra (KDS), punto de venta e inventario por recetas, con roles y auditoría.</p>
+                            <p><strong>Resultado.</strong> El pedido recorre todo el ciclo, desde que el mesero lo registra hasta el cierre de caja, con reportes y arqueo.</p>
+                            <a href="https://github.com/luis3698/comanda" target="_blank" rel="noopener" class="link"><i class="ri-github-line" aria-hidden="true"></i> Ver el código</a>
+                        </article>
+                        <article class="case">
+                            <h4 class="case__title">AprendePixel</h4>
+                            <p><strong>Problema.</strong> Los estudiantes de primaria y secundaria necesitan practicar de forma constante y con motivación.</p>
+                            <p><strong>Solución.</strong> Una plataforma gratuita de estética retro con cursos, retos, rachas, avatares y simulacros tipo Saber en las cinco áreas, de 1.º a 11.º.</p>
+                            <p><strong>Resultado.</strong> Un proyecto con 171 pruebas automáticas y verificación de tipos en cada cambio mediante CI.</p>
+                            <a href="https://github.com/luis3698/aprendepixel" target="_blank" rel="noopener" class="link"><i class="ri-github-line" aria-hidden="true"></i> Ver el código</a>
+                        </article>
+                        <article class="case">
+                            <h4 class="case__title">GymManager Lite</h4>
+                            <p><strong>Problema.</strong> Un gimnasio pequeño quiere controlar mensualidades y accesos sin depender de servidores ni de internet a diario.</p>
+                            <p><strong>Solución.</strong> Una aplicación local en Python y SQLite, con reconocimiento facial en el navegador (solo viajan 128 números por rostro) y licenciamiento con Firebase.</p>
+                            <p><strong>Resultado.</strong> Un instalador autónomo para Windows que no exige tener Python, con copias de seguridad y registro de actividad.</p>
+                            <a href="https://github.com/luis3698/gym-lite" target="_blank" rel="noopener" class="link"><i class="ri-github-line" aria-hidden="true"></i> Ver el código</a>
+                        </article>
+                    </div>
                 </div>
 
                 <div class="more-projects">
