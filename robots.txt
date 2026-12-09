@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luis3698.github.io/responsive-personal-portfolio/sitemap.xml
